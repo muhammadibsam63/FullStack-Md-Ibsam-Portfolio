@@ -98,7 +98,7 @@ export const projectSeeds: ProjectSeed[] = [
     deployment: "Cloudflare Pages",
     liveUrl: "https://enraged-riders.pages.dev",
     githubUrl: "https://github.com/muhammadibsam63/Enraged_Riders_Car_game",
-    thumbnail: "/images/projects/apex-velocity.webp",
+    thumbnail: "/images/projects/apex-velocity-enraged-riders.webp",
     description:
       "A genuinely playable browser racing game — 10 cars, 10 race modes, changing weather and time of day, touch and gamepad controls, installable as a PWA. The deployed build opens under its ENRAGED RIDERS title screen.",
     overview:
