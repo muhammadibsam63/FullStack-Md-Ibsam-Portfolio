@@ -74,30 +74,83 @@ const seeded: Project[] = projectSeeds.map((project) => ({
   published: true,
 }));
 
+/**
+ * The reviewed seed catalogue is the source of truth for which projects exist,
+ * their order, numbering, featured flags, live links and thumbnails. Database
+ * rows for a seed slug contribute their edited copy, and projects added only
+ * in the admin CMS are appended after the catalogue. This keeps the public
+ * archive complete even before the seed script has run against a database.
+ */
+function mergeProjects(
+  rows: Parameters<typeof fromRow>[0][],
+  includeDrafts: boolean,
+): Project[] {
+  const bySlug = new Map(rows.map((row) => [row.slug, row]));
+  const merged: Project[] = [];
+
+  for (const seed of seeded) {
+    const row = bySlug.get(seed.slug);
+    if (!row) {
+      merged.push(seed);
+      continue;
+    }
+    if (!row.published && !includeDrafts) continue;
+    const fromDb = fromRow(row);
+    merged.push({
+      ...fromDb,
+      title: fromDb.title || seed.title,
+      subtitle: fromDb.subtitle || seed.subtitle,
+      description: fromDb.description || seed.description,
+      overview: fromDb.overview || seed.overview,
+      purpose: fromDb.purpose || seed.purpose,
+      problem: fromDb.problem || seed.problem,
+      features: fromDb.features.length > 0 ? fromDb.features : seed.features,
+      technologies:
+        fromDb.technologies.length > 0 ? fromDb.technologies : seed.technologies,
+      category: fromDb.category || seed.category,
+      year: fromDb.year || seed.year,
+      deployment: fromDb.deployment || seed.deployment,
+      thumbnail: seed.thumbnail,
+      liveUrl: seed.liveUrl,
+      githubUrl: seed.githubUrl ?? fromDb.githubUrl,
+      featured: seed.featured,
+      order: seed.order,
+      number: seed.number,
+    });
+  }
+
+  const seedSlugs = new Set(seeded.map((project) => project.slug));
+  const extras = rows
+    .filter((row) => !seedSlugs.has(row.slug))
+    .filter((row) => includeDrafts || row.published)
+    .sort((a, b) => a.order - b.order);
+  extras.forEach((row, index) => {
+    const order = seeded.length + index + 1;
+    merged.push({ ...fromRow(row), order, number: String(order).padStart(2, "0") });
+  });
+
+  return merged.sort((a, b) => a.order - b.order);
+}
+
 export async function getProjects(options?: { includeDrafts?: boolean }): Promise<Project[]> {
+  const includeDrafts = options?.includeDrafts ?? false;
   try {
     const rows = await db.project.findMany({
-      where: options?.includeDrafts ? {} : { published: true },
       orderBy: [{ order: "asc" }, { createdAt: "asc" }],
     });
-    if (rows.length > 0) return rows.map(fromRow);
+    return mergeProjects(rows, includeDrafts);
   } catch {
     // Database unavailable (fresh clone / build without a database) — use the
     // verified seed content so the public site is never empty.
   }
-  return options?.includeDrafts
+  return includeDrafts
     ? seeded
     : seeded.filter((project) => project.published !== false);
 }
 
 export async function getProject(slug: string): Promise<Project | null> {
-  try {
-    const row = await db.project.findUnique({ where: { slug } });
-    if (row) return fromRow(row);
-  } catch {
-    // fall through to seeds
-  }
-  return seeded.find((project) => project.slug === slug) ?? null;
+  const projects = await getProjects({ includeDrafts: true });
+  return projects.find((project) => project.slug === slug) ?? null;
 }
 
 export type SkillItem = {

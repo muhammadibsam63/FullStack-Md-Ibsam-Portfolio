@@ -41,6 +41,7 @@ async function main() {
       thumbnail: project.thumbnail,
       gallery: JSON.stringify([project.thumbnail]),
       liveUrl: project.liveUrl,
+      githubUrl: project.githubUrl ?? "",
       year: project.year,
       deployment: project.deployment,
       featured: project.featured,
@@ -51,7 +52,7 @@ async function main() {
     };
     await prisma.project.upsert({
       where: { slug: project.slug },
-      update: {},
+      update: data,
       create: { slug: project.slug, ...data },
     });
   }

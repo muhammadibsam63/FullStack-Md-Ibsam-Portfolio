@@ -14,7 +14,7 @@ const rotating = [
 ];
 
 const defaultStats = [
-  { value: "11", label: "Live projects" },
+  { value: "15", label: "Live projects" },
   { value: "02", label: "Hackathons" },
   { value: "SMIT", label: "Training" },
 ];

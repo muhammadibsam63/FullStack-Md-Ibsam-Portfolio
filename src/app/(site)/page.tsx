@@ -6,11 +6,10 @@ import Statement from "@/components/site/Statement";
 import SectionHeader from "@/components/site/SectionHeader";
 import ProjectCard, { ProjectPreview } from "@/components/site/ProjectCard";
 import TechOrbit from "@/components/site/TechOrbitClient";
-import Journey from "@/components/site/Journey";
 import Portrait from "@/components/site/Portrait";
 import Reveal from "@/components/ui/Reveal";
 import SafeImage from "@/components/ui/SafeImage";
-import { getContent, getJourney, getProjects, homeContentDefaults } from "@/lib/queries";
+import { getContent, getProjects, homeContentDefaults } from "@/lib/queries";
 import { getCertificates } from "@/lib/certificates";
 import { getProfile, portraitFor } from "@/lib/profile";
 import { services, skillGroups } from "@/lib/content";
@@ -20,21 +19,20 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Full-Stack Web Developer in Karachi",
   description:
-    "Portfolio of Muhammad Ibsam — full-stack web developer building React, Next.js and Node.js applications, with eleven live projects and interactive case studies.",
+    "Portfolio of Muhammad Ibsam — full-stack web developer building React, Next.js and Node.js applications, with fifteen live projects and interactive case studies.",
   alternates: { canonical: "/" },
 };
 
 export default async function HomePage() {
-  const [projects, journey, content, profile, featuredCerts] = await Promise.all([
+  const [projects, content, profile, featuredCerts] = await Promise.all([
     getProjects(),
-    getJourney(),
     getContent("home", homeContentDefaults),
     getProfile(),
     getCertificates({ featuredOnly: true }),
   ]);
 
   const heroStats = [
-    { value: profile.statProjects, label: "Live projects" },
+    { value: String(projects.length).padStart(2, "0"), label: "Live projects" },
     { value: profile.statHackathons, label: "Hackathons" },
     { value: profile.statTraining, label: "Training" },
   ];
@@ -73,7 +71,7 @@ export default async function HomePage() {
                 AND <span className="text-accent">LIVE.</span>
               </>
             }
-            description="Three projects from a set of eleven live applications. Each one is documented with its real interface, verified features and actual stack."
+            description="Three projects from a set of fifteen live applications. Each one is documented with its real interface, verified features and actual stack."
             action={
               <Link href="/projects" className="btn btn-ghost h-[46px] px-5 text-[12px]">
                 All projects
@@ -211,14 +209,14 @@ export default async function HomePage() {
               at college, and trained in web development at Saylani Mass IT Training (SMIT).
             </p>
             <p data-reveal-item className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-muted">
-              I have built eleven live projects and taken part in two hackathons. I am not
+              I have built fifteen live projects and taken part in two hackathons. I am not
               claiming years of industry experience — I am showing what focused, practical
               building looks like at this stage of my career.
             </p>
 
             <div data-reveal-item className="mt-8 grid grid-cols-2 gap-6 border-t border-line pt-6 sm:grid-cols-4">
               {[
-                ["11", "Live projects"],
+                [String(projects.length), "Live projects"],
                 ["2", "Hackathons"],
                 ["SMIT", "Training"],
                 ["BSC", "College student"],
@@ -243,31 +241,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* JOURNEY */}
-      <section className="border-y border-line bg-[#070707] py-16 md:py-20">
-        <div className="shell grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <p className="eyebrow">Development journey</p>
-            <h2 className="display mt-6 text-[clamp(2.2rem,5vw,4.2rem)]">
-              THE ROAD
-              <br />
-              SO <span className="text-accent">FAR.</span>
-            </h2>
-            <p className="mt-5 max-w-[42ch] text-[15px] leading-relaxed text-muted">
-              Real milestones only — education, training, hackathons and practical project
-              work. No invented job titles.
-            </p>
-            <Link href="/experience" className="btn btn-ghost mt-8 h-[46px] px-5 text-[12px]">
-              Full experience
-              <i className="fa-solid fa-arrow-up-right text-[11px]" aria-hidden />
-            </Link>
-          </div>
-          <Journey items={journey} />
-        </div>
-      </section>
-
       {/* WHAT I BUILD */}
-      <section className="py-16 md:py-20">
+      <section className="border-t border-line py-16 md:py-20">
         <div className="shell">
           <SectionHeader
             eyebrow="What I build"
