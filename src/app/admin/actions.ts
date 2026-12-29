@@ -530,7 +530,7 @@ export async function saveLabExperimentAction(formData: FormData) {
   const requestedCategory = text(formData, "category");
   const category = (LAB_CATEGORIES as readonly string[]).includes(requestedCategory)
     ? requestedCategory
-    : "3D Objects";
+    : "Particles";
 
   const uploaded = await writeProjectImage(formData.get("previewFile"));
 

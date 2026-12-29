@@ -25,8 +25,8 @@ const currentFocus = [
     copy: "Schema design, caching, error boundaries, testing habits and the parts of a product that outlive the demo.",
   },
   {
-    title: "3D and creative engineering",
-    copy: "Three.js scenes, shader work and motion systems — the experiments live in the Lab.",
+    title: "2D motion and creative engineering",
+    copy: "GSAP timelines, SVG and CSS animation systems — the experiments live in the Lab.",
   },
   {
     title: "Blockchain foundations",

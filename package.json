@@ -17,8 +17,6 @@
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.7.2",
     "@prisma/client": "6.19.3",
-    "@react-three/drei": "^10.0.0",
-    "@react-three/fiber": "^9.0.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@vercel/blob": "^2.9.0",
     "bcryptjs": "^3.0.3",
@@ -30,7 +28,6 @@
     "next": "^15.5.29",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "three": "^0.170.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -38,7 +35,6 @@
     "@types/node": "20.16.11",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@types/three": "^0.170.0",
     "autoprefixer": "10.4.20",
     "pdf-lib": "^1.17.1",
     "postcss": "8.4.47",

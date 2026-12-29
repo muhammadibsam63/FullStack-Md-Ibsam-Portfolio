@@ -584,3 +584,385 @@ html.is-loading [data-reveal] {
     background-image: none !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/*  2D motion system — flat animation only, no WebGL anywhere.       */
+/* ------------------------------------------------------------------ */
+
+/* Section reveals driven by Motion2D (JS-prepared, safety-restored). */
+.motion-prep {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+}
+.motion-prep.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 950ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 950ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Page headings sweep in on load. */
+main h1 {
+  animation: anim-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes anim-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Animated grid drift on decorative backgrounds. */
+.bg-grid,
+.bg-grid-fine {
+  animation: anim-grid-drift 26s linear infinite;
+}
+@keyframes anim-grid-drift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 88px 44px, 88px 44px;
+  }
+}
+
+/* Eyebrow pulse. */
+.eyebrow::before {
+  animation: anim-pulse-dot 2.4s ease-in-out infinite;
+}
+@keyframes anim-pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 214, 0, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 214, 0, 0);
+  }
+}
+
+/* Buttons: shine sweep + lift. */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.btn:hover::after {
+  transform: translateX(120%);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn-accent:hover {
+  box-shadow: 0 10px 34px -12px rgba(255, 214, 0, 0.65);
+}
+.btn-ghost:hover {
+  border-color: rgba(255, 214, 0, 0.55);
+  color: var(--color-accent);
+}
+
+/* Cards and articles lift with a border sweep. */
+main article {
+  transition:
+    transform 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 350ms ease,
+    background-color 350ms ease;
+}
+main article:hover {
+  transform: translateY(-4px);
+}
+.chip {
+  transition:
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms ease,
+    color 300ms ease;
+}
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 214, 0, 0.55);
+  color: var(--color-accent);
+}
+
+/* Marquee */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--color-line);
+  background: #070707;
+  padding-block: 0.85rem;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: anim-marquee 30s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-row {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding-right: 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.marquee-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px rgba(255, 214, 0, 0.7);
+  flex: none;
+}
+@keyframes anim-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Flat SVG rotation (rings, shapes) around each group's own centre. */
+.orbit-spin,
+.orbit-spin-rev {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: anim-orbit 30s linear infinite;
+}
+.orbit-spin-rev {
+  animation-direction: reverse;
+}
+@keyframes anim-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Floating flat shapes. */
+.anim-float {
+  animation: anim-float 6s ease-in-out infinite;
+}
+.anim-float-slow {
+  animation: anim-float 10s ease-in-out infinite;
+}
+@keyframes anim-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(6deg);
+  }
+}
+
+/* Scanning line across framed imagery. */
+.anim-scan {
+  animation: anim-scan 4.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes anim-scan {
+  0%,
+  100% {
+    top: 4%;
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  50% {
+    top: 94%;
+  }
+}
+
+/* Index rows + preview panel entrances. */
+.anim-row {
+  animation: anim-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-panel {
+  animation: anim-panel-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes anim-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.anim-kenburns {
+  animation: anim-kenburns 7s ease-out both;
+}
+@keyframes anim-kenburns {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.anim-progress {
+  width: 0;
+  animation: anim-progress 4.2s linear forwards;
+}
+@keyframes anim-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Lab 2D experiments */
+.anim-twinkle {
+  animation: anim-twinkle 3.2s ease-in-out infinite;
+}
+@keyframes anim-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.anim-blob {
+  animation: anim-blob 14s ease-in-out infinite alternate;
+}
+@keyframes anim-blob {
+  from {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(7%, 9%, 0) scale(1.18);
+  }
+}
+.anim-gradient-pan {
+  animation: anim-gradient-pan 11s ease-in-out infinite alternate;
+}
+@keyframes anim-gradient-pan {
+  from {
+    background-position: 0% 40%;
+  }
+  to {
+    background-position: 100% 60%;
+  }
+}
+.anim-bar {
+  transform-origin: bottom;
+  animation: anim-bar 1.6s ease-in-out infinite alternate;
+}
+@keyframes anim-bar {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.anim-wave-dot {
+  animation: anim-wave-dot 2.4s ease-in-out infinite;
+}
+@keyframes anim-wave-dot {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, calc(var(--wave-amp, 14px) * -1), 0);
+  }
+}
+.anim-drift {
+  animation: anim-drift 14s linear infinite;
+}
+@keyframes anim-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  55% {
+    transform: translate3d(var(--drift-sway, 30px), -46vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-sway, 30px) * -0.6), -92vh, 0);
+    opacity: 0;
+  }
+}
+
+/* Magnetic elements ease back when the pointer leaves. */
+[data-magnetic] {
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-prep {
+    opacity: 1;
+    transform: none;
+  }
+  .marquee-track,
+  .orbit-spin,
+  .orbit-spin-rev,
+  .anim-float,
+  .anim-float-slow,
+  .anim-scan,
+  .anim-twinkle,
+  .anim-blob,
+  .anim-gradient-pan,
+  .anim-bar,
+  .anim-wave-dot,
+  .anim-drift,
+  .anim-kenburns,
+  .bg-grid,
+  .bg-grid-fine {
+    animation: none !important;
+  }
+}
+.anim-rule {
+  transform-origin: left;
+  animation: anim-rule 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes anim-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

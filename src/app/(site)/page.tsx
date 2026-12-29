@@ -5,7 +5,8 @@ import Hero from "@/components/site/Hero";
 import Statement from "@/components/site/Statement";
 import SectionHeader from "@/components/site/SectionHeader";
 import ProjectCard, { ProjectPreview } from "@/components/site/ProjectCard";
-import TechOrbit from "@/components/site/TechOrbitClient";
+import TechGrid2D from "@/components/site/TechGrid2D";
+import Marquee from "@/components/site/Marquee";
 import Portrait from "@/components/site/Portrait";
 import Reveal from "@/components/ui/Reveal";
 import SafeImage from "@/components/ui/SafeImage";
@@ -56,6 +57,8 @@ export default async function HomePage() {
           .filter(Boolean)}
         stats={heroStats}
       />
+
+      <Marquee items={["Full-Stack Development","React","Next.js","Node.js","Fifteen Live Projects","Karachi, Pakistan"]} />
 
       <Statement text={content.statement} />
 
@@ -131,12 +134,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* TECHNOLOGY UNIVERSE */}
+      {/* TECHNOLOGY MAP (2D) */}
       <section className="relative border-y border-line bg-[#070707] py-16 md:py-20">
         <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-25" />
         <div className="shell relative">
           <SectionHeader
-            eyebrow="Technology universe"
+            eyebrow="Technology map"
             title={
               <>
                 THE STACK
@@ -144,7 +147,7 @@ export default async function HomePage() {
                 BEHIND THE <span className="text-accent">WORK.</span>
               </>
             }
-            description="Tools I use to build, connect and ship. The labels stay readable; the constellation is the atmosphere."
+            description="Tools I use to build, connect and ship. The labels stay readable; the animated map is the atmosphere."
           />
           <Reveal className="mt-10">
             <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
@@ -167,7 +170,7 @@ export default async function HomePage() {
           </Reveal>
           <Reveal className="mt-10">
             <div data-reveal-item>
-              <TechOrbit />
+              <TechGrid2D />
             </div>
           </Reveal>
         </div>
@@ -222,7 +225,7 @@ export default async function HomePage() {
                 ["BSC", "College student"],
               ].map(([value, label]) => (
                 <div key={label}>
-                  <p className="font-display text-2xl text-ink">{value}</p>
+                  <p className="font-display text-2xl text-ink" {...(/^[0-9]+$/.test(value) ? { "data-count": Number(value) } : {})}>{value}</p>
                   <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">{label}</p>
                 </div>
               ))}

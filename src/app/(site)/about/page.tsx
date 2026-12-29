@@ -33,7 +33,7 @@ const roadmap = [
   { title: "Backend architecture", note: "Express structure, validation layers and API contracts." },
   { title: "Databases", note: "Relational modelling with PostgreSQL and schema design." },
   { title: "Authentication & security", note: "Sessions, hashing, protected routes and authorization." },
-  { title: "Creative engineering", note: "Three.js, shaders and motion that stays performant." },
+  { title: "Creative engineering", note: "2D animation, GSAP timelines and motion that stays performant." },
 ];
 
 export default async function AboutPage() {
@@ -128,7 +128,7 @@ export default async function AboutPage() {
                 </p>
               </blockquote>
               <p className="mt-6 text-[15px] leading-relaxed text-muted">
-                In practice that means interfaces are readable before they are animated, 3D is
+                In practice that means interfaces are readable before they are animated, motion is
                 an addition rather than a requirement, and the data layer is treated as part of
                 the product — not an afterthought.
               </p>
@@ -141,7 +141,7 @@ export default async function AboutPage() {
                   "Interface systems and editorial layout",
                   "React architecture and state modelling",
                   "Backend APIs and authentication",
-                  "Creative coding with Three.js and GSAP",
+                  "Creative coding with GSAP and 2D animation",
                   "Database design",
                   "Performance and accessibility",
                 ].map((item) => (

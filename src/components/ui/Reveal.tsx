@@ -32,8 +32,9 @@ export default function Reveal({ children, className, as = "div", delay = 0 }: R
 
     prepared.forEach((item, index) => {
       item.style.opacity = "0";
-      item.style.transform = "translate3d(0, 26px, 0)";
-      item.style.transition = `opacity 900ms cubic-bezier(.16,1,.3,1) ${delay + index * 70}ms, transform 900ms cubic-bezier(.16,1,.3,1) ${delay + index * 70}ms`;
+      item.style.transform = "translate3d(0, 30px, 0) scale(0.985)";
+      item.style.filter = "blur(6px)";
+      item.style.transition = `opacity 950ms cubic-bezier(.16,1,.3,1) ${delay + index * 80}ms, transform 950ms cubic-bezier(.16,1,.3,1) ${delay + index * 80}ms, filter 950ms cubic-bezier(.16,1,.3,1) ${delay + index * 80}ms`;
     });
 
     const observer = new IntersectionObserver(
@@ -42,7 +43,8 @@ export default function Reveal({ children, className, as = "div", delay = 0 }: R
           if (!entry.isIntersecting) continue;
           const target = entry.target as HTMLElement;
           target.style.opacity = "1";
-          target.style.transform = "translate3d(0, 0, 0)";
+          target.style.transform = "translate3d(0, 0, 0) scale(1)";
+          target.style.filter = "blur(0)";
           observer.unobserve(target);
         }
       },
@@ -56,6 +58,7 @@ export default function Reveal({ children, className, as = "div", delay = 0 }: R
         if (item.style.opacity === "0") {
           item.style.opacity = "1";
           item.style.transform = "none";
+          item.style.filter = "none";
         }
       });
     }, 4000);

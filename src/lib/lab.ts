@@ -1,14 +1,14 @@
 /**
- * The Lab is a reviewed set of WebGL / DOM experiments. The CMS can publish,
- * reorder, hide and describe them — but the implementation behind each `key`
- * lives in application code on purpose. The database never injects shader
- * strings or scene graphs.
+ * The Lab is a reviewed set of flat 2D motion experiments (SVG / DOM / CSS).
+ * The CMS can publish, reorder, hide and describe them — but the
+ * implementation behind each `key` lives in application code on purpose.
+ * No WebGL, no canvas, no three.js anywhere in the Lab.
  */
 
 export const LAB_CATEGORIES = [
   "Particles",
-  "3D Objects",
-  "Shaders",
+  "Motion",
+  "Geometry",
   "Interaction",
   "Typography",
 ] as const;
@@ -27,47 +27,47 @@ export type LabExperimentDefinition = {
 export const labCatalog: LabExperimentDefinition[] = [
   {
     key: "particle-universe",
-    title: "Particle Universe",
+    title: "Golden Particle Constellation",
     description:
-      "Thousands of individual golden points arranged on a sphere. The field rotates continuously and leans toward the pointer, and the formation can be rebuilt live.",
+      "A flat field of golden points linked by fine lines, twinkling in the plane of the page. Density, twinkle speed and spread rebuild the formation live.",
     category: "Particles",
-    controls: "Formation, density, spread, rotation speed",
+    controls: "Density, twinkle speed, spread",
     order: 0,
   },
   {
     key: "liquid-metal",
-    title: "Liquid Metallic World",
+    title: "Liquid Gradient",
     description:
-      "A high-poly torus knot lit by three coloured lights and rendered with a fully metallic surface. Roughness and rotation are adjustable, and the camera can be orbited.",
-    category: "3D Objects",
-    controls: "Roughness, rotation, orbit, lighting",
+      "Soft golden forms drifting and merging across a dark field, built from layered CSS gradients. Intensity, drift speed and tone are adjustable.",
+    category: "Motion",
+    controls: "Intensity, drift speed, tone",
     order: 1,
   },
   {
     key: "orbital-geometry",
-    title: "Orbital Geometry",
+    title: "Orbital Rings",
     description:
-      "Three nested orbital rings carrying metallic satellites, drawn with gold guide lines and independent angular speeds. Pause the system and inspect it from any angle.",
-    category: "3D Objects",
-    controls: "Orbital speed, tilt, pause, orbit",
+      "Concentric flat rings carrying golden satellites at independent speeds, drawn as SVG and rotated in two dimensions. Pause the system or change the ring count.",
+    category: "Geometry",
+    controls: "Orbital speed, rings, pause",
     order: 2,
   },
   {
     key: "shader-playground",
-    title: "Shader Playground",
+    title: "Gradient Playground",
     description:
-      "A hand-written GLSL fragment shader evaluated per pixel. Speed, distortion, light and pointer influence are passed in as uniforms and update the image immediately.",
-    category: "Shaders",
-    controls: "Speed, distortion, light, pointer",
+      "An animated gradient field with a pointer-tracked glow and an equaliser bar strip. Flow speed and distortion update the composition immediately.",
+    category: "Motion",
+    controls: "Flow speed, distortion, pointer",
     order: 3,
   },
   {
     key: "object-studio",
-    title: "3D Object Studio",
+    title: "Shape Studio",
     description:
-      "An inspectable object viewer with geometry, material and light controls. Drag to rotate, scroll to zoom, and reset the camera whenever the composition gets away from you.",
-    category: "3D Objects",
-    controls: "Geometry, material, light, reset view",
+      "A flat geometric form — circle, square, triangle or hexagon — rotating in the plane of the page inside guide rings. Geometry, speed, size and fill are adjustable.",
+    category: "Geometry",
+    controls: "Geometry, rotation, size, fill",
     order: 4,
   },
   {
@@ -81,20 +81,20 @@ export const labCatalog: LabExperimentDefinition[] = [
   },
   {
     key: "spatial-grid",
-    title: "Spatial Grid",
+    title: "Wave Grid",
     description:
-      "A perspective lattice of instanced cubes that ripples in a travelling wave. Density and speed are adjustable, and the camera can be tilted for a flatter composition.",
+      "A flat lattice of dots rippling in a travelling wave from the centre. Amplitude, wave speed and density are adjustable.",
     category: "Interaction",
-    controls: "Density, wave speed, amplitude, tilt",
+    controls: "Amplitude, wave speed, density",
     order: 6,
   },
   {
     key: "golden-field",
-    title: "Golden Particle Field",
+    title: "Golden Drift",
     description:
-      "A volumetric particle field with depth-based size and opacity. The camera drifts through it automatically and the pointer steers the drift.",
+      "Golden particles rising and swaying through the frame in flat 2D. Count, drift speed and particle size are adjustable.",
     category: "Particles",
-    controls: "Count, drift speed, depth, reset",
+    controls: "Count, drift speed, size",
     order: 7,
   },
 ];

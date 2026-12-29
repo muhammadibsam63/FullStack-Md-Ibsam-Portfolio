@@ -14,50 +14,50 @@ function SceneLoading() {
   );
 }
 
-const ParticleUniverse = dynamic(() => import("./experiments/ParticleUniverse"), {
-  ssr: false,
-  loading: SceneLoading,
-});
-const LiquidMetal = dynamic(() => import("./experiments/LiquidMetal"), {
-  ssr: false,
-  loading: SceneLoading,
-});
-const OrbitalGeometry = dynamic(() => import("./experiments/OrbitalGeometry"), {
-  ssr: false,
-  loading: SceneLoading,
-});
-const ShaderPlayground = dynamic(() => import("./experiments/ShaderPlayground"), {
-  ssr: false,
-  loading: SceneLoading,
-});
-const ObjectStudio = dynamic(() => import("./experiments/ObjectStudio"), {
-  ssr: false,
-  loading: SceneLoading,
-});
+const ParticleConstellation = dynamic(
+  () => import("./experiments2d").then((mod) => mod.ParticleConstellation),
+  { ssr: false, loading: SceneLoading },
+);
+const LiquidGradient = dynamic(
+  () => import("./experiments2d").then((mod) => mod.LiquidGradient),
+  { ssr: false, loading: SceneLoading },
+);
+const OrbitalRings = dynamic(
+  () => import("./experiments2d").then((mod) => mod.OrbitalRings),
+  { ssr: false, loading: SceneLoading },
+);
+const GradientPlayground = dynamic(
+  () => import("./experiments2d").then((mod) => mod.GradientPlayground),
+  { ssr: false, loading: SceneLoading },
+);
+const ShapeStudio = dynamic(
+  () => import("./experiments2d").then((mod) => mod.ShapeStudio),
+  { ssr: false, loading: SceneLoading },
+);
 const MagneticType = dynamic(() => import("./experiments/MagneticType"), {
   ssr: false,
   loading: SceneLoading,
 });
-const SpatialGrid = dynamic(() => import("./experiments/SpatialGrid"), {
-  ssr: false,
-  loading: SceneLoading,
-});
-const GoldenField = dynamic(() => import("./experiments/GoldenField"), {
-  ssr: false,
-  loading: SceneLoading,
-});
+const WaveGrid = dynamic(
+  () => import("./experiments2d").then((mod) => mod.WaveGrid),
+  { ssr: false, loading: SceneLoading },
+);
+const GoldenDrift = dynamic(
+  () => import("./experiments2d").then((mod) => mod.GoldenDrift),
+  { ssr: false, loading: SceneLoading },
+);
 
 /**
  * Implementations are keyed by the same `key` stored in the database. The CMS
- * can only choose from these reviewed components; each one loads on demand.
+ * can only choose from these reviewed 2D components; each loads on demand.
  */
 export const labRegistry: Record<string, ComponentType> = {
-  "particle-universe": ParticleUniverse,
-  "liquid-metal": LiquidMetal,
-  "orbital-geometry": OrbitalGeometry,
-  "shader-playground": ShaderPlayground,
-  "object-studio": ObjectStudio,
+  "particle-universe": ParticleConstellation,
+  "liquid-metal": LiquidGradient,
+  "orbital-geometry": OrbitalRings,
+  "shader-playground": GradientPlayground,
+  "object-studio": ShapeStudio,
   "magnetic-type": MagneticType,
-  "spatial-grid": SpatialGrid,
-  "golden-field": GoldenField,
+  "spatial-grid": WaveGrid,
+  "golden-field": GoldenDrift,
 };

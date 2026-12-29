@@ -118,14 +118,18 @@ export const settingsDefaults: SettingsData = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ibsam-tech.vercel.app",
   metaTitle: "IBSAM® TECH — Full-Stack Web Developer",
   metaDescription: site.description,
-  footerNote: "Next.js / React / Three.js / GSAP",
+  footerNote: "Next.js / React / TypeScript / GSAP",
 };
 
 export async function getSettings(): Promise<SettingsData> {
   try {
     const row = await db.siteContent.findUnique({ where: { key: "settings" } });
     if (!row) return settingsDefaults;
-    return { ...settingsDefaults, ...(JSON.parse(row.value) as Partial<SettingsData>) };
+    const parsed = { ...settingsDefaults, ...(JSON.parse(row.value) as Partial<SettingsData>) };
+    // The site no longer ships 3D; keep the footer stack line current even
+    // if an older settings row still names the retired renderer.
+    parsed.footerNote = parsed.footerNote.replace(/Three\.js/gi, "TypeScript");
+    return parsed;
   } catch {
     return settingsDefaults;
   }

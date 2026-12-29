@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ProjectGallery from "@/components/site/ProjectGallery";
-import ProjectUniverse from "@/components/site/ProjectUniverseClient";
+import ProjectIndex2D from "@/components/site/ProjectIndex2D";
+import Marquee from "@/components/site/Marquee";
 import SectionHeader from "@/components/site/SectionHeader";
 import Reveal from "@/components/ui/Reveal";
 import { getProjects } from "@/lib/queries";
@@ -12,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Selected Work — Fifteen Live Projects",
   description:
-    "Fifteen live web projects by Muhammad Ibsam across full-stack applications, frontend interfaces, 3D experiments, e-commerce and hackathon builds.",
+    "Fifteen live web projects by Muhammad Ibsam across full-stack applications, frontend interfaces, interactive experiments, e-commerce and hackathon builds.",
   alternates: { canonical: "/projects" },
 };
 
@@ -38,7 +39,7 @@ export default async function ProjectsPage() {
                 creativity — every one of them live and verifiable.
               </p>
               <div className="mt-6 flex items-center gap-6">
-                <p className="font-display text-4xl text-ink">{String(projects.length).padStart(2, "0")}</p>
+                <p className="font-display text-4xl text-ink" data-count={projects.length} data-count-pad="2">{String(projects.length).padStart(2, "0")}</p>
                 <p className="mono-label max-w-[120px] leading-relaxed">Live projects documented</p>
               </div>
             </div>
@@ -46,7 +47,9 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section className="pb-24">
+      <Marquee items={projects.map((project) => project.title)} reverse />
+
+      <section className="pb-24 pt-14">
         <div className="shell">
           <ProjectGallery projects={projects} />
         </div>
@@ -55,7 +58,7 @@ export default async function ProjectsPage() {
       <section className="border-y border-line bg-[#070707] py-16 md:py-24">
         <div className="shell">
           <SectionHeader
-            eyebrow="The project universe"
+            eyebrow="The project index"
             title={
               <>
                 FIFTEEN PROJECTS.
@@ -63,11 +66,11 @@ export default async function ProjectsPage() {
                 ONE <span className="text-accent">SYSTEM.</span>
               </>
             }
-            description="A 3D map of the archive. Each node is a real project — click it or use the list to open the case study."
+            description="An animated index of the archive. Every row is a real project — hover to preview it, click to open the case study."
           />
           <Reveal className="mt-14">
             <div data-reveal-item>
-              <ProjectUniverse projects={projects} />
+              <ProjectIndex2D projects={projects} />
             </div>
           </Reveal>
         </div>

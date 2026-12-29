@@ -42,7 +42,7 @@ export default async function AdminLabPage({
         <p className="eyebrow">Content studio</p>
         <h1 className="display mt-4 text-[clamp(1.9rem,4vw,3rem)]">LAB.</h1>
         <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-muted">
-          The Lab manages the published content and visibility of experiments. The WebGL scene
+          The Lab manages the published content and visibility of experiments. The 2D motion scene
           itself is a reviewed component — choosing a key attaches this entry to that implementation.
           Database records cannot inject arbitrary shader code.
         </p>
@@ -82,11 +82,11 @@ export default async function AdminLabPage({
           </div>
           <div>
             <label htmlFor="title" className="mono-label mb-2 block">Title</label>
-            <input id="title" name="title" required className="field" placeholder="Particle Universe" />
+            <input id="title" name="title" required className="field" placeholder="Golden Particle Constellation" />
           </div>
           <div>
             <label htmlFor="category" className="mono-label mb-2 block">Category</label>
-            <select id="category" name="category" className="field" defaultValue="3D Objects">
+            <select id="category" name="category" className="field" defaultValue="Particles">
               {LAB_CATEGORIES.map((category) => (
                 <option key={category} value={category}>{category}</option>
               ))}

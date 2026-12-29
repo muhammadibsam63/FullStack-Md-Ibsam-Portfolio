@@ -143,7 +143,7 @@ export const skillCatalog: SkillSeed[] = [
     summary:
       "Real-time 3D in the browser: scenes, cameras, geometry, materials, lights and the render loop.",
     usage:
-      "The geometric sculpture, the Lab experiments and the interactive 3D game project are all built on this renderer.",
+      "Used in game project work such as APEX VELOCITY and the interactive 3D React Game.",
     related: ["GSAP", "JavaScript", "React"],
     relatedProjects: ["3d-react-game"],
   },

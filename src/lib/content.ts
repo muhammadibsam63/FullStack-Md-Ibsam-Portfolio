@@ -86,8 +86,8 @@ export const services = [
   {
     title: "Interactive UI Development",
     description:
-      "Motion that supports the content: scroll storytelling, reveals and canvas scenes that stay optional and performant.",
-    tags: ["GSAP", "Framer Motion", "Three.js"],
+      "Motion that supports the content: scroll storytelling, 2D animation and reveals that stay optional and performant.",
+    tags: ["GSAP", "Framer Motion", "2D Animation"],
   },
   {
     title: "Website Optimization",
@@ -101,7 +101,7 @@ export { skillGroups, skillSections } from "./skillCatalog";
 
 export const technologies = [
   "React", "Next.js", "JavaScript", "Node.js", "Express", "MongoDB",
-  "PostgreSQL", "REST APIs", "Tailwind CSS", "GSAP", "Git", "Three.js",
+  "PostgreSQL", "REST APIs", "Tailwind CSS", "GSAP", "Git", "TypeScript",
 ] as const;
 
 export const journey = [

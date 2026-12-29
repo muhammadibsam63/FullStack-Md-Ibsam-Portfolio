@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import LabStudio from "@/components/lab/LabStudio";
+import Marquee from "@/components/site/Marquee";
 import { getLabExperiments } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Creative Lab",
   description:
-    "An experimental studio of real WebGL and motion work by Muhammad Ibsam — particle systems, metallic 3D objects, shader playgrounds and interactive typography.",
+    "An experimental studio of flat 2D motion work by Muhammad Ibsam — particle fields, liquid gradients, orbital rings, wave grids and interactive typography.",
   alternates: { canonical: "/lab" },
 };
 
@@ -37,7 +38,7 @@ export default async function LabPage() {
                 together.
               </p>
               <p className="mt-5 max-w-[52ch] text-[13px] leading-relaxed text-[#7a7a7a]">
-                Every scene below runs live in the browser. Adjust the controls, orbit the objects,
+                Every experiment below runs live in the browser. Adjust the controls, move your pointer through the fields,
                 pause the animation — nothing here is a video or a screenshot.
               </p>
             </div>
@@ -47,7 +48,7 @@ export default async function LabPage() {
             {[
               ["Experiments", String(experiments.length).padStart(2, "0")],
               ["Disciplines", String(disciplines).padStart(2, "0")],
-              ["Runtime", "WebGL / R3F"],
+              ["Runtime", "2D / SVG / CSS"],
               ["Motion", "GSAP / RAF"],
             ].map(([label, value]) => (
               <div key={label}>
@@ -59,7 +60,9 @@ export default async function LabPage() {
         </div>
       </section>
 
-      <section className="pb-24 md:pb-32">
+      <Marquee items={["2D Motion","SVG","GSAP","CSS Animation","Particles","Typography","Interaction"]} />
+
+      <section className="pb-24 pt-14 md:pb-32">
         <div className="shell">
           <LabStudio experiments={experiments} />
         </div>
@@ -73,7 +76,7 @@ export default async function LabPage() {
               EVERY EXPERIMENT BECOMES A SKILL.
             </h2>
             <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-muted">
-              The same renderer, animation and interaction work behind the client projects on this
+              The same animation and interaction work behind the client projects on this
               site. The Lab is where the techniques get tested first.
             </p>
           </div>

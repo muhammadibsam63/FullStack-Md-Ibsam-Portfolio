@@ -80,6 +80,25 @@ export default function Hero({
         <div className="absolute inset-0 bg-grid opacity-[0.45]" />
         <div className="absolute left-1/2 top-0 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.06),transparent_62%)] blur-2xl" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-bg" />
+        <div data-parallax="0.05" className="absolute right-[8%] top-24 hidden md:block">
+          <div className="anim-float h-16 w-16 border border-accent/40" />
+        </div>
+        <div data-parallax="0.09" className="absolute left-[4%] top-[58%] hidden md:block">
+          <div className="anim-float-slow h-10 w-10 rounded-full border border-white/25" />
+        </div>
+        <div data-parallax="0.07" className="absolute left-[46%] top-20 hidden lg:block">
+          <div className="anim-float h-3 w-3 rotate-45 bg-accent shadow-[0_0_18px_rgba(255,214,0,0.8)]" />
+        </div>
+        <svg viewBox="0 0 200 200" className="absolute -left-16 top-28 hidden h-56 w-56 opacity-60 lg:block" aria-hidden>
+          <g className="orbit-spin" style={{ animationDuration: "44s" }}>
+            <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,214,0,0.25)" strokeDasharray="4 9" />
+            <circle cx="188" cy="100" r="4" fill="#ffd600" />
+          </g>
+          <g className="orbit-spin-rev" style={{ animationDuration: "30s" }}>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="rgba(255,255,255,0.16)" />
+            <circle cx="100" cy="42" r="3" fill="#d8d8d8" />
+          </g>
+        </svg>
       </div>
 
       <div className="shell grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6 xl:gap-10">
@@ -114,7 +133,7 @@ export default function Hero({
 
           <ul data-hero-meta className="mt-4 space-y-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#b5b5b5] sm:text-[11px]">
             {rotating.map((item) => (
-              <li key={item} className="flex items-center gap-2">
+              <li key={item} className="anim-row flex items-center gap-2 transition-transform duration-300 hover:translate-x-1.5">
                 <span className="text-accent">—</span>
                 {item}
               </li>
@@ -122,11 +141,11 @@ export default function Hero({
           </ul>
 
           <div data-hero-meta className="mt-7 flex flex-wrap items-center gap-3">
-            <Link href="/projects" className="btn btn-accent h-[48px] px-6">
+            <Link href="/projects" className="btn btn-accent h-[48px] px-6" data-magnetic>
               Explore my work
               <i className="fa-solid fa-arrow-right text-[12px]" aria-hidden />
             </Link>
-            <Link href="/about" className="btn btn-ghost h-[48px] px-6">
+            <Link href="/about" className="btn btn-ghost h-[48px] px-6" data-magnetic>
               About me
             </Link>
             <a href={site.cvPath} download className="btn h-[48px] px-5 text-muted">
@@ -139,7 +158,14 @@ export default function Hero({
             {(stats ?? defaultStats).map(({ value, label }) => (
               <div key={label}>
                 <dt className="sr-only">{label}</dt>
-                <dd className="font-display text-xl text-ink">{value}</dd>
+                <dd
+                  className="font-display text-xl text-ink"
+                  {...(/^[0-9]+$/.test(value)
+                    ? { "data-count": Number(value), "data-count-pad": value.length }
+                    : {})}
+                >
+                  {value}
+                </dd>
                 <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
                   {label}
                 </p>
@@ -148,7 +174,7 @@ export default function Hero({
           </dl>
         </div>
 
-        {/* Portrait column — clean, stable, dominant photograph. No 3D orbital. */}
+        {/* Portrait column — clean, stable, dominant photograph with flat 2D accents. */}
         <div className="relative z-0 mx-auto w-full max-w-[720px] lg:mx-0 lg:ml-auto">
           <div className="relative lg:pl-6">
             {/* Outer matte + gold bracket details */}
@@ -162,7 +188,11 @@ export default function Hero({
               <span className="pointer-events-none absolute -bottom-px -right-px z-20 h-8 w-8 border-b-2 border-r-2 border-accent" />
               <span className="pointer-events-none absolute -bottom-3 left-8 right-8 h-px bg-gradient-to-r from-transparent via-accent/45 to-transparent" />
 
-              <div className="relative">
+              <div className="relative overflow-hidden">
+                <span
+                  aria-hidden
+                  className="anim-scan pointer-events-none absolute left-0 right-0 z-10 h-px bg-[linear-gradient(90deg,transparent,rgba(255,214,0,0.75),transparent)]"
+                />
                 <Portrait
                   variant="hero"
                   priority
@@ -204,7 +234,7 @@ export default function Hero({
           Scroll to explore
         </p>
         <p className="font-mono text-[9px] uppercase tracking-[0.26em] text-muted">
-          React / Next.js / Node / Three.js
+          React / Next.js / Node / TypeScript
         </p>
       </div>
     </section>

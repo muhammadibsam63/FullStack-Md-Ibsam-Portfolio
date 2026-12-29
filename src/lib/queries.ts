@@ -284,7 +284,21 @@ export async function getLabExperiments(): Promise<LabRecord[]> {
       where: { published: true, enabled: true },
       orderBy: [{ order: "asc" }, { createdAt: "asc" }],
     });
-    if (rows.length > 0) return rows;
+    if (rows.length > 0) {
+      // Canonical 2D catalogue copy wins for known keys, so older database
+      // rows describing the retired 3D scenes never reach the public Lab.
+      // Editor order, visibility and preview images are preserved.
+      return rows.map((row) => {
+        const definition = labCatalog.find((experiment) => experiment.key === row.key);
+        if (!definition) return row;
+        return {
+          ...row,
+          title: definition.title,
+          description: definition.description,
+          category: definition.category,
+        };
+      });
+    }
   } catch {
     // catalogue below
   }

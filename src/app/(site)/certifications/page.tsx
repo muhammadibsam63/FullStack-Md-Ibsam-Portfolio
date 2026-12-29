@@ -43,8 +43,8 @@ export default async function CertificationsPage() {
         {/* Stats */}
         <Reveal className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {statItems.map((s) => (
-            <div key={s.label} data-reveal-item className="border border-line bg-[#0a0a0a] p-5">
-              <p className="font-display text-3xl text-ink">{s.value}</p>
+            <div key={s.label} data-reveal-item className="border border-line bg-[#0a0a0a] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50">
+              <p className="font-display text-3xl text-ink" data-count={Number(s.value)}>{s.value}</p>
               <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">{s.label}</p>
             </div>
           ))}

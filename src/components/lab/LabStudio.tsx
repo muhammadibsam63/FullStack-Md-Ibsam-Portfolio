@@ -73,7 +73,7 @@ export default function LabStudio({ experiments }: { experiments: LabRecord[] })
           })}
         </div>
         <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
-          {String(experiments.length).padStart(2, "0")} experiments · live WebGL
+          {String(experiments.length).padStart(2, "0")} experiments · live 2D motion
         </p>
       </div>
 
@@ -113,8 +113,8 @@ export default function LabStudio({ experiments }: { experiments: LabRecord[] })
                     Awaiting implementation
                   </p>
                   <p className="max-w-[46ch] text-sm leading-relaxed text-muted">
-                    This entry points at an experiment key without a reviewed WebGL component. Add
-                    or change its key in the Command Center → Lab to one of the implemented scenes.
+                    This entry points at an experiment key without a reviewed 2D component. Add
+                    or change its key in the Command Center → Lab to one of the implemented experiments.
                   </p>
                 </div>
               )}

@@ -1,37 +1,36 @@
 /**
- * A light, automatic 3D scene: a rotating wireframe cube built from CSS
- * transforms. No WebGL, no pointer interaction — motion only.
+ * Flat 2D login artwork: concentric rings and squares rotating in the
+ * plane of the page. No WebGL, no 3D transforms — motion only.
  */
 export default function LoginScene() {
-  const faces = [
-    "translateZ(70px)",
-    "rotateY(180deg) translateZ(70px)",
-    "rotateY(90deg) translateZ(70px)",
-    "rotateY(-90deg) translateZ(70px)",
-    "rotateX(90deg) translateZ(70px)",
-    "rotateX(-90deg) translateZ(70px)",
-  ];
-
   return (
     <div
-      className="relative flex h-[220px] items-center justify-center border border-line bg-[#070707]"
-      style={{ perspective: "800px" }}
+      className="relative flex h-[220px] items-center justify-center overflow-hidden border border-line bg-[#070707]"
       aria-hidden
     >
       <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-40" />
-      <div
-        className="relative h-[140px] w-[140px] animate-spin [animation-duration:22s]"
-        style={{ transformStyle: "preserve-3d" }}
-      >
-        {faces.map((transform) => (
-          <div
-            key={transform}
-            className="absolute inset-0 border border-accent/45 bg-accent/[0.025]"
-            style={{ transform }}
+      <div className="pointer-events-none absolute h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.12),transparent_65%)]" />
+      <svg viewBox="0 0 200 200" className="relative h-[170px] w-[170px]">
+        <g className="orbit-spin" style={{ animationDuration: "36s" }}>
+          <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,214,0,0.3)" strokeDasharray="4 8" />
+          <circle cx="186" cy="100" r="4" fill="#ffd600" />
+          <circle cx="14" cy="100" r="3" fill="#d8d8d8" />
+        </g>
+        <g className="orbit-spin-rev" style={{ animationDuration: "24s" }}>
+          <rect x="42" y="42" width="116" height="116" fill="rgba(255,214,0,0.04)" stroke="rgba(255,214,0,0.55)" />
+          <circle cx="42" cy="42" r="3.5" fill="#ffd600" />
+          <circle cx="158" cy="158" r="3.5" fill="#d8d8d8" />
+        </g>
+        <g className="orbit-spin" style={{ animationDuration: "16s" }}>
+          <polygon
+            points="100,58 136,122 64,122"
+            fill="rgba(255,255,255,0.03)"
+            stroke="rgba(245,245,245,0.5)"
           />
-        ))}
-        <div className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 bg-accent shadow-[0_0_18px_rgba(255,214,0,0.85)]" />
-      </div>
+        </g>
+        <circle cx="100" cy="100" r="5" fill="#ffd600" />
+        <circle cx="100" cy="100" r="13" fill="none" stroke="rgba(255,214,0,0.5)" />
+      </svg>
       <p className="absolute bottom-3 left-3 font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
         Secure session / 08h
       </p>
