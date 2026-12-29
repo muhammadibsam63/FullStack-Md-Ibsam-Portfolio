@@ -24,7 +24,7 @@ export default async function ProjectsPage() {
     <>
       <section className="relative overflow-hidden pb-12 pt-[108px] md:pt-[140px]">
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-35" />
-        <div className="pointer-events-none absolute right-0 top-16 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.08),transparent_65%)]" />
+        <div className="pointer-events-none absolute right-0 top-16 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.08),transparent_65%)]" />
         <div className="shell relative">
           <p className="eyebrow">Archive / 02</p>
           <div className="mt-7 grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
@@ -55,7 +55,7 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-[#070707] py-16 md:py-24">
+      <section className="border-y border-line bg-[#17070c] py-16 md:py-24">
         <div className="shell">
           <SectionHeader
             eyebrow="The project index"

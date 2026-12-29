@@ -27,9 +27,9 @@ export type LabExperimentDefinition = {
 export const labCatalog: LabExperimentDefinition[] = [
   {
     key: "particle-universe",
-    title: "Golden Particle Constellation",
+    title: "Crimson Particle Constellation",
     description:
-      "A flat field of golden points linked by fine lines, twinkling in the plane of the page. Density, twinkle speed and spread rebuild the formation live.",
+      "A flat field of crimson points linked by fine lines, twinkling in the plane of the page. Density, twinkle speed and spread rebuild the formation live.",
     category: "Particles",
     controls: "Density, twinkle speed, spread",
     order: 0,
@@ -38,7 +38,7 @@ export const labCatalog: LabExperimentDefinition[] = [
     key: "liquid-metal",
     title: "Liquid Gradient",
     description:
-      "Soft golden forms drifting and merging across a dark field, built from layered CSS gradients. Intensity, drift speed and tone are adjustable.",
+      "Soft crimson forms drifting and merging across a dark field, built from layered CSS gradients. Intensity, drift speed and tone are adjustable.",
     category: "Motion",
     controls: "Intensity, drift speed, tone",
     order: 1,
@@ -47,7 +47,7 @@ export const labCatalog: LabExperimentDefinition[] = [
     key: "orbital-geometry",
     title: "Orbital Rings",
     description:
-      "Concentric flat rings carrying golden satellites at independent speeds, drawn as SVG and rotated in two dimensions. Pause the system or change the ring count.",
+      "Concentric flat rings carrying crimson satellites at independent speeds, drawn as SVG and rotated in two dimensions. Pause the system or change the ring count.",
     category: "Geometry",
     controls: "Orbital speed, rings, pause",
     order: 2,
@@ -89,10 +89,10 @@ export const labCatalog: LabExperimentDefinition[] = [
     order: 6,
   },
   {
-    key: "golden-field",
-    title: "Golden Drift",
+    key: "crimson-field",
+    title: "Crimson Drift",
     description:
-      "Golden particles rising and swaying through the frame in flat 2D. Count, drift speed and particle size are adjustable.",
+      "Crimson particles rising and swaying through the frame in flat 2D. Count, drift speed and particle size are adjustable.",
     category: "Particles",
     controls: "Count, drift speed, size",
     order: 7,

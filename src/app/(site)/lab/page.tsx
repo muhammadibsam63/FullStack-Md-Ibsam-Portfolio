@@ -22,7 +22,7 @@ export default async function LabPage() {
     <>
       <section className="relative overflow-hidden pb-12 pt-[108px] md:pt-[140px]">
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-35" />
-        <div className="pointer-events-none absolute right-0 top-20 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.09),transparent_65%)]" />
+        <div className="pointer-events-none absolute right-0 top-20 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.09),transparent_65%)]" />
         <div className="shell relative">
           <p className="eyebrow">Lab / 07 — Interactive studio</p>
 
@@ -37,7 +37,7 @@ export default async function LabPage() {
                 An experimental space where engineering, motion, mathematics and digital art come
                 together.
               </p>
-              <p className="mt-5 max-w-[52ch] text-[13px] leading-relaxed text-[#7a7a7a]">
+              <p className="mt-5 max-w-[52ch] text-[13px] leading-relaxed text-[#c27080]">
                 Every experiment below runs live in the browser. Adjust the controls, move your pointer through the fields,
                 pause the animation — nothing here is a video or a screenshot.
               </p>
@@ -68,7 +68,7 @@ export default async function LabPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-[#070707] py-16">
+      <section className="border-y border-line bg-[#17070c] py-16">
         <div className="shell flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
             <p className="eyebrow">From experiment to production</p>

@@ -67,7 +67,7 @@ export default async function AdminCvPage({
         </p>
       ) : null}
       {error ? (
-        <p className="mt-5 flex items-start gap-2 border border-[#5a3a00] bg-[#1a1305] p-4 text-[13px] text-[#d0b98a]">
+        <p className="mt-5 flex items-start gap-2 border border-[#7f1d2e] bg-[#2c0a10] p-4 text-[13px] text-[#fda4af]">
           <AlertTriangle size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden />
           {error === "size"
             ? "That PDF is larger than 8 MB."
@@ -78,9 +78,9 @@ export default async function AdminCvPage({
       ) : null}
 
       <section className="mt-6 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="border border-line bg-[#080808] p-5">
+        <div className="border border-line bg-[#1a0810] p-5">
           <p className="mono-label">Active document</p>
-          <div className="mt-4 flex items-start gap-3 border border-line bg-[#0b0b0b] p-4">
+          <div className="mt-4 flex items-start gap-3 border border-line bg-[#210b13] p-4">
             <FileText size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
             <div className="min-w-0">
               <p className="truncate text-[13px] text-ink">{active?.filename ?? "Bundled CV PDF"}</p>
@@ -116,10 +116,10 @@ export default async function AdminCvPage({
           </div>
 
           {/* Inline preview of the published document. */}
-          <div className="mt-5 overflow-hidden border border-line bg-[#0b0b0b]">
+          <div className="mt-5 overflow-hidden border border-line bg-[#210b13]">
             <div className="flex items-center justify-between border-b border-line px-3 py-2">
               <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-muted">Preview</p>
-              <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-[#5f5f5f]">
+              <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-[#a85d6d]">
                 PDF
               </p>
             </div>
@@ -129,12 +129,12 @@ export default async function AdminCvPage({
               className="h-[300px] w-full bg-white"
             />
           </div>
-          <p className="mt-3 font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-[#5f5f5f]">
+          <p className="mt-3 font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-[#a85d6d]">
             Public URL: {downloadHref}
           </p>
         </div>
 
-        <form action={uploadCvAction} className="border border-line bg-[#080808] p-5">
+        <form action={uploadCvAction} className="border border-line bg-[#1a0810] p-5">
           <p className="mono-label">Upload new CV</p>
           <div className="mt-4">
             <label htmlFor="cv" className="mono-label block">
@@ -146,10 +146,10 @@ export default async function AdminCvPage({
               type="file"
               accept="application/pdf"
               required
-              className="mt-2 w-full border border-line bg-[#0b0b0b] p-2 text-[11px] text-muted file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-black"
+              className="mt-2 w-full border border-line bg-[#210b13] p-2 text-[11px] text-muted file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-white"
             />
           </div>
-          <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[#5f5f5f]">
+          <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[#a85d6d]">
             PDF only · max 8 MB · becomes active immediately
           </p>
           <button type="submit" className="btn btn-accent mt-5 h-[44px] w-full px-4 text-[12px]">
@@ -176,7 +176,7 @@ export default async function AdminCvPage({
       </section>
 
       {/* ---------------------------- resume content ---------------------------- */}
-      <form action={saveCvContentAction} className="mt-6 border border-line bg-[#080808]">
+      <form action={saveCvContentAction} className="mt-6 border border-line bg-[#1a0810]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
           <div>
             <p className="font-display text-[15px] text-ink">Resume content</p>
@@ -272,17 +272,17 @@ export default async function AdminCvPage({
             </legend>
             <div className="mt-2 flex max-h-[190px] flex-col gap-2 overflow-y-auto pr-1">
               {projects.map((project) => (
-                <label key={project.id} className="flex items-center gap-2 text-[12px] text-[#c8c8c8]">
+                <label key={project.id} className="flex items-center gap-2 text-[12px] text-[#eec9d0]">
                   <input
                     type="checkbox"
                     name="projectSlugs"
                     value={project.slug}
                     defaultChecked={cv.projectSlugs.includes(project.slug)}
-                    className="accent-[#ffd600]"
+                    className="accent-[#e11d48]"
                   />
                   {project.title}
                   {project.published ? null : (
-                    <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#7f7f7f]">
+                    <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#c97a89]">
                       draft
                     </span>
                   )}
@@ -300,27 +300,27 @@ export default async function AdminCvPage({
             ) : (
               <div className="mt-2 flex max-h-[190px] flex-col gap-2 overflow-y-auto pr-1">
                 {certificates.map((cert) => (
-                  <label key={cert.id} className="flex items-center gap-2 text-[12px] text-[#c8c8c8]">
+                  <label key={cert.id} className="flex items-center gap-2 text-[12px] text-[#eec9d0]">
                     <input
                       type="checkbox"
                       name="certificateIds"
                       value={cert.id}
                       defaultChecked={cv.certificateIds.includes(cert.id)}
-                      className="accent-[#ffd600]"
+                      className="accent-[#e11d48]"
                     />
                     {cert.title}
                   </label>
                 ))}
               </div>
             )}
-            <p className="mt-2 font-mono text-[8px] uppercase leading-relaxed tracking-[0.12em] text-[#5f5f5f]">
+            <p className="mt-2 font-mono text-[8px] uppercase leading-relaxed tracking-[0.12em] text-[#a85d6d]">
               No selection means every published certificate is listed.
             </p>
           </fieldset>
         </div>
       </form>
 
-      <section className="mt-6 border border-line bg-[#080808]">
+      <section className="mt-6 border border-line bg-[#1a0810]">
         <div className="border-b border-line px-5 py-4">
           <p className="font-display text-[15px] text-ink">Document history</p>
           <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
@@ -375,7 +375,7 @@ export default async function AdminCvPage({
                     <input type="hidden" name="id" value={document.id} />
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 border border-[#5a2222] px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#e08b8b]"
+                      className="inline-flex items-center gap-1.5 border border-[#7f1d2e] px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#fda4af]"
                     >
                       <Trash2 size={10} aria-hidden /> Delete
                     </button>

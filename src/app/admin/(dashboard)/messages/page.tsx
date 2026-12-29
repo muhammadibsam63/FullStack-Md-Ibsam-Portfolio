@@ -63,17 +63,17 @@ export default async function AdminMessagesPage({
       </div>
 
       {messages.length === 0 ? (
-        <p className="mt-6 border border-line bg-[#080808] p-8 text-sm text-muted">
+        <p className="mt-6 border border-line bg-[#1a0810] p-8 text-sm text-muted">
           {archived ? "Nothing archived." : "The inbox is empty."}
         </p>
       ) : (
-        <ul className="mt-6 divide-y divide-line border border-line bg-[#080808]">
+        <ul className="mt-6 divide-y divide-line border border-line bg-[#1a0810]">
           {messages.map((message) => (
             <li key={message.id} className="px-4 py-4 md:px-5">
               <div className="flex flex-wrap items-start gap-4">
                 <span className="mt-1.5">
                   {message.read ? (
-                    <MailOpen size={14} className="text-[#4a4a4a]" aria-hidden />
+                    <MailOpen size={14} className="text-[#8a4a5a]" aria-hidden />
                   ) : (
                     <Mail size={14} className="text-accent" aria-hidden />
                   )}
@@ -81,7 +81,7 @@ export default async function AdminMessagesPage({
 
                 <Link href={`/admin/messages/${message.id}`} className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className={`text-[14px] ${message.read ? "text-[#cfcfcf]" : "text-ink"}`}>
+                    <p className={`text-[14px] ${message.read ? "text-[#f0c3cc]" : "text-ink"}`}>
                       {message.subject}
                     </p>
                     <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">

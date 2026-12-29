@@ -34,7 +34,7 @@ export default async function AdminProjectsPage() {
         </Link>
       </header>
 
-      <div className="mt-6 flex items-center justify-between border border-line bg-[#080808] px-5 py-3">
+      <div className="mt-6 flex items-center justify-between border border-line bg-[#1a0810] px-5 py-3">
         <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
           {projects.length} records
         </p>
@@ -45,15 +45,15 @@ export default async function AdminProjectsPage() {
       </div>
 
       {projects.length === 0 ? (
-        <p className="mt-6 border border-line bg-[#080808] p-8 text-sm text-muted">
+        <p className="mt-6 border border-line bg-[#1a0810] p-8 text-sm text-muted">
           No projects yet. Create one, or run <code className="text-accent">bun run db:seed</code>{" "}
           to load the fifteen live projects.
         </p>
       ) : (
-        <ul className="mt-6 divide-y divide-line border border-line bg-[#080808]">
+        <ul className="mt-6 divide-y divide-line border border-line bg-[#1a0810]">
           {projects.map((project) => (
             <li key={project.id} className="flex flex-wrap items-center gap-4 px-4 py-4 md:px-5">
-              <div className="relative h-[54px] w-[86px] shrink-0 overflow-hidden border border-line bg-[#0b0b0b]">
+              <div className="relative h-[54px] w-[86px] shrink-0 overflow-hidden border border-line bg-[#210b13]">
                 <SafeImage
                   src={firstImage(project.thumbnail, parseGallery(project.gallery)[0])}
                   alt=""
@@ -75,8 +75,8 @@ export default async function AdminProjectsPage() {
                   <span
                     className={`border px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] ${
                       project.published
-                        ? "border-line-strong text-[#d5d5d5]"
-                        : "border-[#5a3a00] text-[#d0b98a]"
+                        ? "border-line-strong text-[#f6d7dd]"
+                        : "border-[#7f1d2e] text-[#fda4af]"
                     }`}
                   >
                     {project.published ? "Published" : "Draft"}

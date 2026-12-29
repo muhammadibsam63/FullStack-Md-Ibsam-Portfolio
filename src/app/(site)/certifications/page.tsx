@@ -43,7 +43,7 @@ export default async function CertificationsPage() {
         {/* Stats */}
         <Reveal className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {statItems.map((s) => (
-            <div key={s.label} data-reveal-item className="border border-line bg-[#0a0a0a] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50">
+            <div key={s.label} data-reveal-item className="border border-line bg-[#1e0a11] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50">
               <p className="font-display text-3xl text-ink" data-count={Number(s.value)}>{s.value}</p>
               <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">{s.label}</p>
             </div>
@@ -52,9 +52,9 @@ export default async function CertificationsPage() {
 
         {/* Featured */}
         {certificates.filter((c) => c.featured).slice(0, 1).map((c) => (
-          <Reveal key={c.id} className="mt-16 border border-accent/30 bg-[#0a0a0a] p-6 md:p-8">
+          <Reveal key={c.id} className="mt-16 border border-accent/30 bg-[#1e0a11] p-6 md:p-8">
             <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-              <div className="relative aspect-[4/3] overflow-hidden border border-line bg-[#070707]">
+              <div className="relative aspect-[4/3] overflow-hidden border border-line bg-[#17070c]">
                 <SafeImage
                   src={c.imageUrl}
                   alt={c.title}

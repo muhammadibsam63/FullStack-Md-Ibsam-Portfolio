@@ -105,7 +105,7 @@ export default function CertificateForm({
           <input type="file" name="image" accept="image/*" className="field" />
           {certificate?.imageUrl ? (
             <>
-              <div className="relative mt-3 aspect-[4/3] w-full max-w-[220px] overflow-hidden border border-line bg-[#070707]">
+              <div className="relative mt-3 aspect-[4/3] w-full max-w-[220px] overflow-hidden border border-line bg-[#17070c]">
                 <SafeImage
                   src={certificate.imageUrl}
                   alt={certificate.title}

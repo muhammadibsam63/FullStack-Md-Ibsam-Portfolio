@@ -90,7 +90,7 @@ export default function LoginForm() {
       {state.error ? (
         <p
           role="alert"
-          className="flex items-start gap-2 border border-[#5a3a00] bg-[#1a1305] p-3 text-[13px] leading-relaxed text-[#d0b98a]"
+          className="flex items-start gap-2 border border-[#7f1d2e] bg-[#2c0a10] p-3 text-[13px] leading-relaxed text-[#fda4af]"
         >
           <AlertTriangle size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden />
           {state.error}

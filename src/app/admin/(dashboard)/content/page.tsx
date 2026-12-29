@@ -34,7 +34,7 @@ export default async function AdminContentPage({
       ) : null}
 
       <form action={saveContentAction} className="mt-6 space-y-6">
-        <section className="border border-line bg-[#080808] p-5">
+        <section className="border border-line bg-[#1a0810] p-5">
           <p className="mono-label">Home page</p>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <div>
@@ -96,7 +96,7 @@ export default async function AdminContentPage({
           </div>
         </section>
 
-        <section className="border border-line bg-[#080808] p-5">
+        <section className="border border-line bg-[#1a0810] p-5">
           <p className="mono-label">About page</p>
           <div className="mt-4 space-y-4">
             <div>
@@ -143,7 +143,7 @@ export default async function AdminContentPage({
             <Save size={15} aria-hidden />
             Save content
           </button>
-          <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#5f5f5f]">
+          <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#a85d6d]">
             Changes are stored in the SiteContent table
           </p>
         </div>

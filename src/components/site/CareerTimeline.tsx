@@ -6,7 +6,7 @@ import type { JourneyItem } from "@/lib/queries";
 
 /**
  * Editorial career timeline. Numbers are large enough to read as structure,
- * the gold rail connects the milestones, and each entry expands to reveal the
+ * the crimson rail connects the milestones, and each entry expands to reveal the
  * detail stored in the CMS.
  */
 export default function CareerTimeline({ items }: { items: JourneyItem[] }) {
@@ -40,7 +40,7 @@ export default function CareerTimeline({ items }: { items: JourneyItem[] }) {
             <div className="grid gap-x-8 gap-y-4 py-8 pl-10 sm:grid-cols-[86px_1fr_auto] sm:pl-14">
               <p
                 aria-hidden
-                className="font-display text-[clamp(2.4rem,4.4vw,3.4rem)] leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.22)]"
+                className="font-display text-[clamp(2.4rem,4.4vw,3.4rem)] leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,228,233,0.22)]"
               >
                 {String(index + 1).padStart(2, "0")}
               </p>
@@ -61,7 +61,7 @@ export default function CareerTimeline({ items }: { items: JourneyItem[] }) {
                   {item.title}
                 </h3>
                 {item.organisation ? (
-                  <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#b5b5b5]">
+                  <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#e2a0ab]">
                     {item.organisation}
                   </p>
                 ) : null}
@@ -76,7 +76,7 @@ export default function CareerTimeline({ items }: { items: JourneyItem[] }) {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="max-w-[64ch] border-l border-accent/50 pl-4 text-[13px] leading-relaxed text-[#b8b8b8]">
+                      <p className="max-w-[64ch] border-l border-accent/50 pl-4 text-[13px] leading-relaxed text-[#e8a7ae]">
                         {item.details}
                       </p>
                     </div>

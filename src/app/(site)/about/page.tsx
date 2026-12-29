@@ -147,7 +147,7 @@ export default async function AboutPage() {
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 border border-line px-4 py-3">
                     <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                    <span className="text-sm text-[#cfcfcf]">{item}</span>
+                    <span className="text-sm text-[#f0c3cc]">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -188,7 +188,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-[#080808] py-14">
+      <section className="border-y border-line bg-[#1a0810] py-14">
         <div className="shell">
           <p className="eyebrow">Achievements & learning</p>
           <h2 className="display mt-6 text-[clamp(1.8rem,3.6vw,2.9rem)]">CREDENTIALS &amp; MILESTONES.</h2>
@@ -198,7 +198,7 @@ export default async function AboutPage() {
           </p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {certs.slice(0, 4).map((c) => (
-              <div key={c.id} className="border border-line bg-[#0a0a0a] p-5">
+              <div key={c.id} className="border border-line bg-[#1e0a11] p-5">
                 <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-accent">{c.category}</p>
                 <h3 className="mt-2 font-display text-lg text-ink">{c.title}</h3>
                 <p className="mt-1 text-sm text-muted">{c.issuer}</p>
@@ -216,7 +216,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-[#080808] py-14">
+      <section className="border-y border-line bg-[#1a0810] py-14">
         <div className="shell">
           <p className="eyebrow">Profile at a glance</p>
           <dl className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">

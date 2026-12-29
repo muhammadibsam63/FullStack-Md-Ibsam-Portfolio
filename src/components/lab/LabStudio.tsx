@@ -78,7 +78,7 @@ export default function LabStudio({ experiments }: { experiments: LabRecord[] })
       </div>
 
       {/* Stage */}
-      <div className="lab-stage mt-8 border border-line bg-[#080808]" ref={stage}>
+      <div className="lab-stage mt-8 border border-line bg-[#1a0810]" ref={stage}>
         {selected ? (
           <>
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line px-5 py-4">
@@ -108,7 +108,7 @@ export default function LabStudio({ experiments }: { experiments: LabRecord[] })
               {Experiment ? (
                 <Experiment key={selected.key} />
               ) : (
-                <div className="flex h-[360px] flex-col items-center justify-center gap-3 border border-line bg-[#070707] px-6 text-center">
+                <div className="flex h-[360px] flex-col items-center justify-center gap-3 border border-line bg-[#17070c] px-6 text-center">
                   <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-accent">
                     Awaiting implementation
                   </p>
@@ -120,7 +120,7 @@ export default function LabStudio({ experiments }: { experiments: LabRecord[] })
               )}
             </div>
             {fullscreenError ? (
-              <p role="status" className="border-t border-line px-4 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#d0b98a]">
+              <p role="status" className="border-t border-line px-4 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#fda4af]">
                 {fullscreenError}
               </p>
             ) : null}
@@ -162,7 +162,7 @@ export default function LabStudio({ experiments }: { experiments: LabRecord[] })
                     active ? "border-accent/50 bg-accent/[0.035]" : "border-line hover:border-line-strong"
                   }`}
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-[#070707]">
+                  <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-[#17070c]">
                     {experiment.previewImage ? (
                       <SafeImage
                         src={experiment.previewImage}
@@ -175,11 +175,11 @@ export default function LabStudio({ experiments }: { experiments: LabRecord[] })
                     ) : (
                       <>
                         <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-30" />
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(255,214,0,0.16),transparent_62%)]" />
+                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(225,29,72,0.16),transparent_62%)]" />
                         <span className="absolute left-3 top-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
                           {experiment.category}
                         </span>
-                        <span className="absolute inset-0 flex items-center justify-center font-display text-[clamp(2.6rem,5vw,3.6rem)] leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,214,0,0.55)]">
+                        <span className="absolute inset-0 flex items-center justify-center font-display text-[clamp(2.6rem,5vw,3.6rem)] leading-none text-transparent [-webkit-text-stroke:1px_rgba(225,29,72,0.55)]">
                           {String(index).padStart(2, "0")}
                         </span>
                       </>
@@ -198,7 +198,7 @@ export default function LabStudio({ experiments }: { experiments: LabRecord[] })
                         {String(index).padStart(2, "0")} · {experiment.category}
                       </p>
                     </div>
-                    <ArrowUpRight size={13} className="mt-1 shrink-0 text-[#4a4a4a]" aria-hidden />
+                    <ArrowUpRight size={13} className="mt-1 shrink-0 text-[#8a4a5a]" aria-hidden />
                   </div>
                 </button>
               </li>

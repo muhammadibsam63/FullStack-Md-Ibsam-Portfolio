@@ -135,7 +135,7 @@ export default async function HomePage() {
       </section>
 
       {/* TECHNOLOGY MAP (2D) */}
-      <section className="relative border-y border-line bg-[#070707] py-16 md:py-20">
+      <section className="relative border-y border-line bg-[#17070c] py-16 md:py-20">
         <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-25" />
         <div className="shell relative">
           <SectionHeader
@@ -161,7 +161,7 @@ export default async function HomePage() {
                 ["fa-brands fa-github", "GitHub"],
                 ["fa-brands fa-npm", "npm"],
               ].map(([icon, label]) => (
-                <li key={label} data-reveal-item className="flex flex-col items-center gap-2 border border-line bg-[#0a0a0a] px-2 py-4 transition-colors hover:border-accent/50">
+                <li key={label} data-reveal-item className="flex flex-col items-center gap-2 border border-line bg-[#1e0a11] px-2 py-4 transition-colors hover:border-accent/50">
                   <i className={`${icon} text-[22px] text-accent`} aria-hidden />
                   <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">{label}</span>
                 </li>
@@ -292,7 +292,7 @@ export default async function HomePage() {
       </section>
 
       {/* HACKATHONS */}
-      <section className="border-y border-line bg-[#0a0a0a] py-12">
+      <section className="border-y border-line bg-[#1e0a11] py-12">
         <div className="shell flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-10 gap-y-4">
             <p className="eyebrow">Hackathon experience</p>
@@ -308,7 +308,7 @@ export default async function HomePage() {
       </section>
 
       {/* TECHNOLOGY ECOSYSTEM */}
-      <section className="relative overflow-hidden border-y border-line bg-[#070707] py-16 md:py-20">
+      <section className="relative overflow-hidden border-y border-line bg-[#17070c] py-16 md:py-20">
         <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-20" />
         <div className="shell relative">
           <SectionHeader
@@ -341,7 +341,7 @@ export default async function HomePage() {
               return (
                 <article
                   key={group.title}
-                  className="group relative border border-line bg-[#0a0a0a] p-5 transition-colors hover:border-accent/50"
+                  className="group relative border border-line bg-[#1e0a11] p-5 transition-colors hover:border-accent/50"
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex h-9 w-9 items-center justify-center border border-line text-accent transition-colors group-hover:border-accent/50">
@@ -356,7 +356,7 @@ export default async function HomePage() {
                     {group.items.map((tech) => (
                       <li
                         key={tech}
-                        className="border border-line px-2 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-[#b0b0b0] transition-colors group-hover:border-line-strong"
+                        className="border border-line px-2 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-[#dd97a4] transition-colors group-hover:border-line-strong"
                       >
                         {tech}
                       </li>
@@ -370,7 +370,7 @@ export default async function HomePage() {
       </section>
 
       {/* CERTIFICATIONS PREVIEW */}
-      <section className="border-y border-line bg-[#070707] py-16 md:py-20">
+      <section className="border-y border-line bg-[#17070c] py-16 md:py-20">
         <div className="shell">
           <SectionHeader
             eyebrow="Learning never stops"
@@ -391,8 +391,8 @@ export default async function HomePage() {
           />
           <Reveal className="mt-8 grid gap-5 sm:grid-cols-2">
             {featuredCerts.map((cert) => (
-              <div key={cert.id} data-reveal-item className="group border border-line bg-[#0a0a0a]">
-                <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-[#070707]">
+              <div key={cert.id} data-reveal-item className="group border border-line bg-[#1e0a11]">
+                <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-[#17070c]">
                   <SafeImage
                     src={cert.imageUrl}
                     alt={cert.title}
@@ -422,9 +422,9 @@ export default async function HomePage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="relative overflow-hidden border-t border-line bg-[#070707] py-16 md:py-20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(255,214,0,0.10),transparent_55%)]" />
-        <div className="pointer-events-none absolute -left-40 bottom-0 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.06),transparent_65%)]" />
+      <section className="relative overflow-hidden border-t border-line bg-[#17070c] py-16 md:py-20">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(225,29,72,0.10),transparent_55%)]" />
+        <div className="pointer-events-none absolute -left-40 bottom-0 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.06),transparent_65%)]" />
         <div className="shell relative">
           <div className="flex flex-wrap items-center gap-3 border-b border-line pb-6">
             <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-accent">

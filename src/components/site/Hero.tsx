@@ -78,7 +78,7 @@ export default function Hero({
     >
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-grid opacity-[0.45]" />
-        <div className="absolute left-1/2 top-0 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.06),transparent_62%)] blur-2xl" />
+        <div className="absolute left-1/2 top-0 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.06),transparent_62%)] blur-2xl" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-bg" />
         <div data-parallax="0.05" className="absolute right-[8%] top-24 hidden md:block">
           <div className="anim-float h-16 w-16 border border-accent/40" />
@@ -87,16 +87,16 @@ export default function Hero({
           <div className="anim-float-slow h-10 w-10 rounded-full border border-white/25" />
         </div>
         <div data-parallax="0.07" className="absolute left-[46%] top-20 hidden lg:block">
-          <div className="anim-float h-3 w-3 rotate-45 bg-accent shadow-[0_0_18px_rgba(255,214,0,0.8)]" />
+          <div className="anim-float h-3 w-3 rotate-45 bg-accent shadow-[0_0_18px_rgba(225,29,72,0.8)]" />
         </div>
         <svg viewBox="0 0 200 200" className="absolute -left-16 top-28 hidden h-56 w-56 opacity-60 lg:block" aria-hidden>
           <g className="orbit-spin" style={{ animationDuration: "44s" }}>
-            <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,214,0,0.25)" strokeDasharray="4 9" />
-            <circle cx="188" cy="100" r="4" fill="#ffd600" />
+            <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(225,29,72,0.25)" strokeDasharray="4 9" />
+            <circle cx="188" cy="100" r="4" fill="#e11d48" />
           </g>
           <g className="orbit-spin-rev" style={{ animationDuration: "30s" }}>
-            <circle cx="100" cy="100" r="58" fill="none" stroke="rgba(255,255,255,0.16)" />
-            <circle cx="100" cy="42" r="3" fill="#d8d8d8" />
+            <circle cx="100" cy="100" r="58" fill="none" stroke="rgba(255,228,233,0.16)" />
+            <circle cx="100" cy="42" r="3" fill="#fbe4e8" />
           </g>
         </svg>
       </div>
@@ -131,7 +131,7 @@ export default function Hero({
             {intro}
           </p>
 
-          <ul data-hero-meta className="mt-4 space-y-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#b5b5b5] sm:text-[11px]">
+          <ul data-hero-meta className="mt-4 space-y-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#e2a0ab] sm:text-[11px]">
             {rotating.map((item) => (
               <li key={item} className="anim-row flex items-center gap-2 transition-transform duration-300 hover:translate-x-1.5">
                 <span className="text-accent">—</span>
@@ -177,10 +177,10 @@ export default function Hero({
         {/* Portrait column — clean, stable, dominant photograph with flat 2D accents. */}
         <div className="relative z-0 mx-auto w-full max-w-[720px] lg:mx-0 lg:ml-auto">
           <div className="relative lg:pl-6">
-            {/* Outer matte + gold bracket details */}
+            {/* Outer matte + crimson bracket details */}
             <div
               data-hero-frame
-              className="relative border border-accent/40 bg-[#080808] p-2 sm:p-3"
+              className="relative border border-accent/40 bg-[#1a0810] p-2 sm:p-3"
             >
               <span className="pointer-events-none absolute -left-px -top-px z-20 h-8 w-8 border-l-2 border-t-2 border-accent" />
               <span className="pointer-events-none absolute -right-px -top-px z-20 h-8 w-8 border-r-2 border-t-2 border-accent" />
@@ -191,7 +191,7 @@ export default function Hero({
               <div className="relative overflow-hidden">
                 <span
                   aria-hidden
-                  className="anim-scan pointer-events-none absolute left-0 right-0 z-10 h-px bg-[linear-gradient(90deg,transparent,rgba(255,214,0,0.75),transparent)]"
+                  className="anim-scan pointer-events-none absolute left-0 right-0 z-10 h-px bg-[linear-gradient(90deg,transparent,rgba(225,29,72,0.75),transparent)]"
                 />
                 <Portrait
                   variant="hero"
@@ -220,7 +220,7 @@ export default function Hero({
               href={site.github}
               target="_blank"
               rel="noreferrer noopener"
-              className="absolute -right-3 bottom-24 z-20 hidden h-11 w-11 items-center justify-center border border-line bg-[#050505]/90 text-ink backdrop-blur transition-colors hover:border-accent/50 sm:flex lg:-right-4"
+              className="absolute -right-3 bottom-24 z-20 hidden h-11 w-11 items-center justify-center border border-line bg-[#100405]/90 text-ink backdrop-blur transition-colors hover:border-accent/50 sm:flex lg:-right-4"
               aria-label="GitHub profile"
             >
               <i className="fa-brands fa-github text-[15px]" aria-hidden />

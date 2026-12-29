@@ -85,7 +85,7 @@ export default function MagneticType() {
     <div>
       <div
         ref={stage}
-        className="relative overflow-hidden border border-line bg-[#070707] px-5 py-16 sm:px-10 sm:py-24"
+        className="relative overflow-hidden border border-line bg-[#17070c] px-5 py-16 sm:px-10 sm:py-24"
       >
         <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-25" />
         <div className="relative flex flex-col items-center">
@@ -101,7 +101,7 @@ export default function MagneticType() {
                   key={`${letter}-${index}`}
                   data-magnet
                   className={`inline-block will-change-transform ${
-                    wordIndex === 0 ? "text-transparent [-webkit-text-stroke:1px_rgba(245,245,245,0.5)]" : "text-accent"
+                    wordIndex === 0 ? "text-transparent [-webkit-text-stroke:1px_rgba(255,241,242,0.5)]" : "text-accent"
                   }`}
                 >
                   {letter}

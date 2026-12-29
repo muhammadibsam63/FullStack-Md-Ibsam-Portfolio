@@ -33,7 +33,7 @@ export default async function MessageDetailPage({
         Back to inbox
       </Link>
 
-      <header className="mt-6 border border-line bg-[#080808] p-6 md:p-8">
+      <header className="mt-6 border border-line bg-[#1a0810] p-6 md:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="eyebrow">Message</p>
@@ -43,7 +43,7 @@ export default async function MessageDetailPage({
             <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
               {message.name} · {message.email}
             </p>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5f5f5f]">
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#a85d6d]">
               {message.createdAt.toISOString().slice(0, 16).replace("T", " ")}
             </p>
           </div>
@@ -55,7 +55,7 @@ export default async function MessageDetailPage({
           </div>
         </div>
 
-        <div className="mt-7 whitespace-pre-wrap border-t border-line pt-6 text-[14px] leading-relaxed text-[#d5d5d5]">
+        <div className="mt-7 whitespace-pre-wrap border-t border-line pt-6 text-[14px] leading-relaxed text-[#f6d7dd]">
           {message.body}
         </div>
       </header>
@@ -84,7 +84,7 @@ export default async function MessageDetailPage({
           <input type="hidden" name="intent" value="delete" />
           <button
             type="submit"
-            className="btn h-[40px] border border-[#5a2222] px-4 text-[11px] text-[#e08b8b]"
+            className="btn h-[40px] border border-[#7f1d2e] px-4 text-[11px] text-[#fda4af]"
           >
             <Trash2 size={13} aria-hidden />
             Delete

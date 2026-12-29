@@ -43,7 +43,7 @@ export default async function AdminMediaPage({
       </header>
 
       {error ? (
-        <p className="mt-5 flex items-start gap-2 border border-[#5a3a00] bg-[#1a1305] p-4 text-[13px] text-[#d0b98a]">
+        <p className="mt-5 flex items-start gap-2 border border-[#7f1d2e] bg-[#2c0a10] p-4 text-[13px] text-[#fda4af]">
           <AlertTriangle size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden />
           {error === "size"
             ? "That file is larger than 4 MB. Compress it or resize it first."
@@ -51,7 +51,7 @@ export default async function AdminMediaPage({
         </p>
       ) : null}
 
-      <section className="mt-6 border border-line bg-[#080808] p-5">
+      <section className="mt-6 border border-line bg-[#1a0810] p-5">
         <form action={uploadMediaAction} className="flex flex-wrap items-end gap-4">
           <div className="min-w-[240px] flex-1">
             <label htmlFor="file" className="mono-label mb-2 block">Upload image</label>
@@ -61,9 +61,9 @@ export default async function AdminMediaPage({
               type="file"
               accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
               required
-              className="field file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-black"
+              className="field file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-white"
             />
-            <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#5f5f5f]">
+            <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#a85d6d]">
               Max 4 MB · PNG, JPEG, WebP, GIF, SVG
             </p>
           </div>
@@ -91,14 +91,14 @@ export default async function AdminMediaPage({
       </div>
 
       {assets.length === 0 ? (
-        <p className="mt-6 border border-line bg-[#080808] p-8 text-sm text-muted">
+        <p className="mt-6 border border-line bg-[#1a0810] p-8 text-sm text-muted">
           {query ? "No assets match that search." : "No media yet."}
         </p>
       ) : (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {assets.map((asset) => (
-            <li key={asset.id} className="border border-line bg-[#080808]">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0b0b]">
+            <li key={asset.id} className="border border-line bg-[#1a0810]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#210b13]">
                 <SafeImage
                   src={asset.url}
                   alt={asset.filename}
@@ -150,7 +150,7 @@ export default async function AdminMediaPage({
                     <input type="hidden" name="id" value={asset.id} />
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 border border-[#5a2222] px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#e08b8b]"
+                      className="inline-flex items-center gap-1.5 border border-[#7f1d2e] px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#fda4af]"
                     >
                       <Trash2 size={11} aria-hidden />
                       Delete

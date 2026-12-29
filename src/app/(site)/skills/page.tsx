@@ -27,7 +27,7 @@ export default async function SkillsPage() {
     <>
       <section className="relative overflow-hidden pb-12 pt-[132px] md:pt-[160px]">
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-35" />
-        <div className="pointer-events-none absolute left-[62%] top-16 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.08),transparent_65%)]" />
+        <div className="pointer-events-none absolute left-[62%] top-16 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.08),transparent_65%)]" />
         <div className="shell relative">
           <p className="eyebrow">Skills / 03 — Technical universe</p>
 
@@ -42,7 +42,7 @@ export default async function SkillsPage() {
                 The tools, technologies and systems I use to turn ideas into working digital
                 products.
               </p>
-              <p className="mt-5 max-w-[52ch] text-[13px] leading-relaxed text-[#7a7a7a]">
+              <p className="mt-5 max-w-[52ch] text-[13px] leading-relaxed text-[#c27080]">
                 Five disciplines, one connected map. Every technology is honest about its tier —
                 there are no invented proficiency percentages.
               </p>
@@ -71,7 +71,7 @@ export default async function SkillsPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-[#070707] py-20">
+      <section className="border-y border-line bg-[#17070c] py-20">
         <div className="shell flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
             <p className="eyebrow">See it applied</p>

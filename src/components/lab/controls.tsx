@@ -4,7 +4,7 @@ import { RotateCcw } from "lucide-react";
 
 export function LabControlGroup({ children }: { children: React.ReactNode }) {
   return (
-    <div className="lab-stage-controls grid gap-4 border-t border-line bg-[#080808] px-4 py-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="lab-stage-controls grid gap-4 border-t border-line bg-[#1a0810] px-4 py-4 sm:grid-cols-2 lg:grid-cols-4">
       {children}
     </div>
   );
@@ -99,7 +99,7 @@ export function ToggleControl({
 }) {
   return (
     <label className="flex cursor-pointer items-center gap-3 self-end pb-1">
-      <span className="relative inline-flex h-5 w-9 items-center border border-line-strong bg-[#101010]">
+      <span className="relative inline-flex h-5 w-9 items-center border border-line-strong bg-[#2c0a10]">
         <input
           type="checkbox"
           checked={checked}
@@ -109,7 +109,7 @@ export function ToggleControl({
         <span
           aria-hidden
           className={`absolute left-0.5 h-3.5 w-3.5 transition-transform ${
-            checked ? "translate-x-4 bg-accent" : "translate-x-0 bg-[#5a5a5a]"
+            checked ? "translate-x-4 bg-accent" : "translate-x-0 bg-[#9c5464]"
           }`}
         />
       </span>

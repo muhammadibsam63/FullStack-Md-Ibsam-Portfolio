@@ -32,24 +32,24 @@ export default async function AdminLoginPage() {
   if (session) redirect("/admin");
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#030303] text-ink">
+    <div className="relative min-h-screen overflow-hidden bg-[#0d0305] text-ink">
       {/* Ambient background */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.35]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(255,214,0,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,214,0,0.06) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(225,29,72,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(225,29,72,0.06) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
         }}
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-40 top-[-10%] h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.18),transparent_62%)] blur-2xl"
+        className="pointer-events-none absolute -left-40 top-[-10%] h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.18),transparent_62%)] blur-2xl"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-40 bottom-[-15%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.10),transparent_65%)] blur-3xl"
+        className="pointer-events-none absolute -right-40 bottom-[-15%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.10),transparent_65%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto grid min-h-screen max-w-[1320px] gap-12 px-6 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-20 lg:px-12">
@@ -65,7 +65,7 @@ export default async function AdminLoginPage() {
 
           <div className="mt-14">
             <div className="inline-flex items-center gap-2 border border-accent/30 bg-accent/[0.06] px-3 py-1.5">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_10px_rgba(255,214,0,0.9)]" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_10px_rgba(225,29,72,0.9)]" />
               <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent">
                 Private access · encrypted
               </span>
@@ -77,7 +77,7 @@ export default async function AdminLoginPage() {
               <span className="text-accent">CENTER.</span>
             </h1>
 
-            <p className="mt-7 max-w-[46ch] text-[15px] leading-relaxed text-[#b8b8b8]">
+            <p className="mt-7 max-w-[46ch] text-[15px] leading-relaxed text-[#e8a7ae]">
               The control room behind IBSAM® TECH. Projects, skills, experience, media, the
               contact inbox and the CV are all managed here and published straight to the live
               site.
@@ -133,15 +133,15 @@ export default async function AdminLoginPage() {
         <div className="relative mx-auto w-full max-w-[460px]">
           <div
             aria-hidden
-            className="absolute -inset-px bg-[linear-gradient(135deg,rgba(255,214,0,0.45),rgba(255,214,0,0.05)_40%,rgba(255,255,255,0.04)_70%,rgba(255,214,0,0.35))] opacity-70 blur-sm"
+            className="absolute -inset-px bg-[linear-gradient(135deg,rgba(225,29,72,0.45),rgba(225,29,72,0.05)_40%,rgba(255,228,233,0.04)_70%,rgba(225,29,72,0.35))] opacity-70 blur-sm"
           />
-          <div className="relative border border-white/[0.08] bg-[#0a0a0a]/95 p-8 backdrop-blur-xl md:p-10">
+          <div className="relative border border-white/[0.08] bg-[#1e0a11]/95 p-8 backdrop-blur-xl md:p-10">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <span className="h-6 w-[3px] bg-accent" />
                 <span className="font-display text-[17px] font-semibold tracking-[-0.015em] text-ink">
                   IBSAM<span className="mx-px align-super text-[8px] text-accent">®</span>
-                  <span className="ml-1 text-[#8f8f8f]">TECH</span>
+                  <span className="ml-1 text-[#d17f8e]">TECH</span>
                 </span>
               </div>
               <span className="inline-flex items-center gap-1.5 border border-accent/40 bg-accent/[0.08] px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-accent">
@@ -153,7 +153,7 @@ export default async function AdminLoginPage() {
             <h2 className="mt-8 font-display text-[clamp(1.7rem,3.4vw,2.4rem)] leading-[0.95] tracking-[-0.03em] text-ink">
               Sign in to continue
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#9a9a9a]">
+            <p className="mt-3 text-sm leading-relaxed text-[#d98a97]">
               Sessions are signed httpOnly cookies and expire after eight hours. Five failed
               attempts lock the address for ten minutes.
             </p>
@@ -163,7 +163,7 @@ export default async function AdminLoginPage() {
             </div>
 
             <div className="mt-8 flex items-center justify-between border-t border-white/[0.06] pt-5">
-              <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#5f5f5f]">
+              <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-[#a85d6d]">
                 Credentials from env
               </p>
               <Link
@@ -175,7 +175,7 @@ export default async function AdminLoginPage() {
             </div>
           </div>
 
-          <p className="mt-5 text-center font-mono text-[8px] uppercase leading-relaxed tracking-[0.16em] text-[#4a4a4a]">
+          <p className="mt-5 text-center font-mono text-[8px] uppercase leading-relaxed tracking-[0.16em] text-[#8a4a5a]">
             Change ADMIN_EMAIL and ADMIN_PASSWORD before deploying.
           </p>
         </div>

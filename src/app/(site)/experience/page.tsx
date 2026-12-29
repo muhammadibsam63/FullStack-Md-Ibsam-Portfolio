@@ -41,7 +41,7 @@ export default async function ExperiencePage() {
     <>
       <section className="relative overflow-hidden pb-12 pt-[132px] md:pt-[160px]">
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" />
-        <div className="pointer-events-none absolute right-10 top-24 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.07),transparent_65%)]" />
+        <div className="pointer-events-none absolute right-10 top-24 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.07),transparent_65%)]" />
         <div className="shell relative">
           <p className="eyebrow">Experience / 05 — Career journey</p>
 
@@ -55,7 +55,7 @@ export default async function ExperiencePage() {
               <p className="max-w-[52ch] text-[15px] leading-relaxed text-muted">
                 Learning, building, experimenting and developing through real-world projects.
               </p>
-              <p className="mt-5 max-w-[52ch] text-[13px] leading-relaxed text-[#7a7a7a]">
+              <p className="mt-5 max-w-[52ch] text-[13px] leading-relaxed text-[#c27080]">
                 Education, training and practical work presented exactly as it happened. There is no
                 invented employment history on this page.
               </p>
@@ -81,7 +81,7 @@ export default async function ExperiencePage() {
       <section className="pb-20 md:pb-28">
         <div className="shell grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14">
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="border border-line bg-[#080808]">
+            <div className="border border-line bg-[#1a0810]">
               <div className="border-b border-line px-5 py-4">
                 <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-accent">
                   Current status
@@ -136,7 +136,7 @@ export default async function ExperiencePage() {
       </section>
 
       {/* CURRENTLY LEARNING */}
-      <section className="relative overflow-hidden border-y border-line bg-[#070707] py-20 md:py-28">
+      <section className="relative overflow-hidden border-y border-line bg-[#17070c] py-20 md:py-28">
         <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-20" />
         <div className="shell relative">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
@@ -189,7 +189,7 @@ export default async function ExperiencePage() {
             </p>
           </div>
 
-          <div className="border border-line bg-[#080808] p-6">
+          <div className="border border-line bg-[#1a0810] p-6">
             <div className="flex items-center justify-between gap-4">
               <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
                 Internship status
@@ -201,7 +201,7 @@ export default async function ExperiencePage() {
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    profile.availability ? "bg-accent" : "bg-[#5a5a5a]"
+                    profile.availability ? "bg-accent" : "bg-[#9c5464]"
                   }`}
                 />
                 {profile.availability ? "Open" : "Closed"}

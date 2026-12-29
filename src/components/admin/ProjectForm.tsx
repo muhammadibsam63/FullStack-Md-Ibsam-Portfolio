@@ -52,7 +52,7 @@ export default function ProjectForm({
 
       <div className="grid gap-6 xl:grid-cols-[1.35fr_0.65fr]">
         <div className="space-y-6">
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#1a0810] p-5">
             <p className="mono-label">Identity</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Field label="Title" name="title" defaultValue={project?.title} required />
@@ -82,7 +82,7 @@ export default function ProjectForm({
             </div>
           </section>
 
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#1a0810] p-5">
             <p className="mono-label">Case study copy</p>
             <div className="mt-4 space-y-4">
               <Area label="Overview" name="overview" defaultValue={project?.overview} rows={4} />
@@ -91,7 +91,7 @@ export default function ProjectForm({
             </div>
           </section>
 
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#1a0810] p-5">
             <p className="mono-label">Details</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Area
@@ -111,7 +111,7 @@ export default function ProjectForm({
             </div>
           </section>
 
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#1a0810] p-5">
             <p className="mono-label">SEO</p>
             <div className="mt-4 space-y-4">
               <Field label="SEO title" name="seoTitle" defaultValue={project?.seoTitle} />
@@ -126,7 +126,7 @@ export default function ProjectForm({
         </div>
 
         <div className="space-y-6">
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#1a0810] p-5">
             <p className="mono-label">Publishing</p>
             <div className="mt-4 space-y-4">
               <div>
@@ -175,7 +175,7 @@ export default function ProjectForm({
             </div>
           </section>
 
-          <section className="border border-line bg-[#080808] p-5">
+          <section className="border border-line bg-[#1a0810] p-5">
             <p className="mono-label">Links & media</p>
             <div className="mt-4 space-y-4">
               <Field
@@ -201,9 +201,9 @@ export default function ProjectForm({
                   name="thumbnailFile"
                   type="file"
                   accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
-                  className="field file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-black"
+                  className="field file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-white"
                 />
-                <p className="mt-1.5 text-[11px] leading-relaxed text-[#5f5f5f]">
+                <p className="mt-1.5 text-[11px] leading-relaxed text-[#a85d6d]">
                   Replaces the path above. Max 6 MB · saved to the media library.
                 </p>
               </div>
@@ -224,9 +224,9 @@ export default function ProjectForm({
                   type="file"
                   accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
                   multiple
-                  className="field file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-black"
+                  className="field file:mr-3 file:border-0 file:bg-accent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.14em] file:text-white"
                 />
-                <p className="mt-1.5 text-[11px] leading-relaxed text-[#5f5f5f]">
+                <p className="mt-1.5 text-[11px] leading-relaxed text-[#a85d6d]">
                   Appended after the paths above. Select several files at once.
                 </p>
               </div>
@@ -292,7 +292,7 @@ function Field({
         required={required}
         className="field"
       />
-      {hint ? <p className="mt-1.5 text-[11px] leading-relaxed text-[#5f5f5f]">{hint}</p> : null}
+      {hint ? <p className="mt-1.5 text-[11px] leading-relaxed text-[#a85d6d]">{hint}</p> : null}
     </div>
   );
 }
@@ -322,7 +322,7 @@ function Area({
         defaultValue={defaultValue}
         className="field resize-y font-sans"
       />
-      {hint ? <p className="mt-1.5 text-[11px] leading-relaxed text-[#5f5f5f]">{hint}</p> : null}
+      {hint ? <p className="mt-1.5 text-[11px] leading-relaxed text-[#a85d6d]">{hint}</p> : null}
     </div>
   );
 }
@@ -337,12 +337,12 @@ function Checkbox({
   defaultChecked?: boolean;
 }) {
   return (
-    <label className="flex items-center gap-3 text-[13px] text-[#d5d5d5]">
+    <label className="flex items-center gap-3 text-[13px] text-[#f6d7dd]">
       <input
         type="checkbox"
         name={name}
         defaultChecked={defaultChecked}
-        className="h-3.5 w-3.5 accent-[#ffd600]"
+        className="h-3.5 w-3.5 accent-[#e11d48]"
       />
       {label}
     </label>

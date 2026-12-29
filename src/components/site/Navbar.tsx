@@ -66,14 +66,14 @@ export default function Navbar() {
         data-header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
           scrolled
-            ? "border-b border-line bg-[#050505]/92 backdrop-blur-xl supports-[backdrop-filter]:bg-[#050505]/78"
+            ? "border-b border-line bg-[#100405]/92 backdrop-blur-xl supports-[backdrop-filter]:bg-[#100405]/78"
             : "border-b border-white/[0.04] bg-transparent"
         }`}
       >
-        {/* Refined gold accent line — appears only after the first scroll. */}
+        {/* Refined crimson accent line — appears only after the first scroll. */}
         <span
           aria-hidden
-          className={`absolute inset-x-0 top-0 h-px origin-left bg-[linear-gradient(90deg,#FFD600,rgba(255,214,0,0.35)_45%,transparent)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`absolute inset-x-0 top-0 h-px origin-left bg-[linear-gradient(90deg,#e11d48,rgba(225,29,72,0.35)_45%,transparent)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             scrolled ? "scale-x-100" : "scale-x-0"
           }`}
         />
@@ -98,11 +98,11 @@ export default function Navbar() {
             <span className="flex flex-col justify-center">
               <span className="font-display text-[15px] font-semibold leading-none tracking-[-0.015em] text-ink">
                 IBSAM<span className="mx-px align-super text-[8px] text-accent">®</span>
-                <span className="ml-1 text-[#8f8f8f] transition-colors group-hover:text-ink">
+                <span className="ml-1 text-[#d17f8e] transition-colors group-hover:text-ink">
                   TECH
                 </span>
               </span>
-              <span className="mt-1 hidden font-mono text-[7.5px] uppercase tracking-[0.28em] text-[#7a7a7a] sm:block">
+              <span className="mt-1 hidden font-mono text-[7.5px] uppercase tracking-[0.28em] text-[#c27080] sm:block">
                 Full-Stack Developer
               </span>
             </span>
@@ -119,7 +119,7 @@ export default function Navbar() {
                       href={link.href}
                       aria-current={active ? "page" : undefined}
                       className={`group relative inline-flex py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors ${
-                        active ? "text-ink" : "text-[#8d8d8d] hover:text-ink"
+                        active ? "text-ink" : "text-[#ce7a89] hover:text-ink"
                       }`}
                     >
                       {link.label}
@@ -174,12 +174,12 @@ export default function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-[#050505] pt-[62px] lg:hidden"
+          className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-[#100405] pt-[62px] lg:hidden"
         >
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid-fine opacity-20" />
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-24 top-24 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.08),transparent_65%)]"
+            className="pointer-events-none absolute -right-24 top-24 h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.08),transparent_65%)]"
           />
 
           <nav aria-label="Mobile" className="shell relative flex flex-1 flex-col py-8">
@@ -198,7 +198,7 @@ export default function Navbar() {
                       }`}
                     >
                       {link.label}
-                      <span className="font-mono text-[9px] tracking-[0.2em] text-[#6f6f6f]">
+                      <span className="font-mono text-[9px] tracking-[0.2em] text-[#b56374]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </Link>

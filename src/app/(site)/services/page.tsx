@@ -66,7 +66,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-[#080808] py-14">
+      <section className="border-y border-line bg-[#1a0810] py-14">
         <div className="shell">
           <p className="eyebrow">How I work</p>
           <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">

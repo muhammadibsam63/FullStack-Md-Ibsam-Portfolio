@@ -38,7 +38,7 @@ export default function PortraitCropper({
         <label htmlFor="focusX" className="mono-label">
           Crop focus
         </label>
-        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#5f5f5f]">
+        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#a85d6d]">
           {x}% · {y}%
         </span>
       </div>
@@ -49,7 +49,7 @@ export default function PortraitCropper({
         ref={frame}
         role="application"
         aria-label="Drag to reposition the photograph inside the frame"
-        className="relative mt-3 aspect-[3/4] w-full cursor-crosshair touch-none select-none border border-line bg-[#0b0b0b]"
+        className="relative mt-3 aspect-[3/4] w-full cursor-crosshair touch-none select-none border border-line bg-[#210b13]"
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId);
           fromEvent(event);
@@ -88,7 +88,7 @@ export default function PortraitCropper({
             max={100}
             value={x}
             onChange={(event) => apply(Number(event.target.value), y)}
-            className="h-1 w-full accent-[#FFD600]"
+            className="h-1 w-full accent-[#e11d48]"
           />
         </div>
         <div className="flex items-center gap-3">
@@ -102,12 +102,12 @@ export default function PortraitCropper({
             max={100}
             value={y}
             onChange={(event) => apply(x, Number(event.target.value))}
-            className="h-1 w-full accent-[#FFD600]"
+            className="h-1 w-full accent-[#e11d48]"
           />
         </div>
       </div>
 
-      <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-[#5f5f5f]">
+      <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-[#a85d6d]">
         Drag inside the frame to reposition. Saved with the next upload.
       </p>
     </div>

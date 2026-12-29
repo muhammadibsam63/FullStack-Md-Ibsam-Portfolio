@@ -20,7 +20,7 @@ function Stage({ label, children }: { label: string; children: ReactNode }) {
     <div
       role="img"
       aria-label={label}
-      className="relative h-[420px] overflow-hidden border border-line bg-[#070707] sm:h-[540px]"
+      className="relative h-[420px] overflow-hidden border border-line bg-[#17070c] sm:h-[540px]"
     >
       <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-25" aria-hidden />
       {children}
@@ -40,7 +40,7 @@ function seeded(seed: number) {
   };
 }
 
-/* 01 — Golden particle constellation (flat SVG) */
+/* 01 — Crimson particle constellation (flat SVG) */
 export function ParticleConstellation() {
   const reduced = useReducedMotion();
   const [density, setDensity] = useState(90);
@@ -66,7 +66,7 @@ export function ParticleConstellation() {
 
   return (
     <div>
-      <Stage label="Golden particle constellation — flat points linked by fine lines">
+      <Stage label="Crimson particle constellation — flat points linked by fine lines">
         <svg viewBox="0 0 800 540" className="absolute inset-0 h-full w-full" aria-hidden>
           <g
             style={{
@@ -83,7 +83,7 @@ export function ParticleConstellation() {
                   y1={point.y}
                   x2={next.x}
                   y2={next.y}
-                  stroke="rgba(255,214,0,0.13)"
+                  stroke="rgba(225,29,72,0.13)"
                   strokeWidth="1"
                 />
               );
@@ -94,13 +94,13 @@ export function ParticleConstellation() {
                 cx={point.x}
                 cy={point.y}
                 r={point.r}
-                fill="#ffd600"
+                fill="#e11d48"
                 className={reduced ? undefined : "anim-twinkle"}
                 style={{ animationDelay: `${point.delay}s`, animationDuration: `${3.2 / speed}s` }}
               />
             ))}
-            <circle cx="400" cy="270" r="7" fill="#ffd600" />
-            <circle cx="400" cy="270" r="20" fill="none" stroke="rgba(255,214,0,0.5)" />
+            <circle cx="400" cy="270" r="7" fill="#e11d48" />
+            <circle cx="400" cy="270" r="20" fill="none" stroke="rgba(225,29,72,0.5)" />
           </g>
         </svg>
       </Stage>
@@ -125,17 +125,17 @@ export function LiquidGradient() {
   const reduced = useReducedMotion();
   const [intensity, setIntensity] = useState(1);
   const [speed, setSpeed] = useState(1);
-  const [tone, setTone] = useState<"gold" | "mono" | "duo">("gold");
+  const [tone, setTone] = useState<"crimson" | "mono" | "duo">("crimson");
 
   const blobs = {
-    gold: ["rgba(255,214,0,0.5)", "rgba(245,196,0,0.34)", "rgba(255,255,255,0.16)"],
-    mono: ["rgba(245,245,245,0.34)", "rgba(168,168,168,0.26)", "rgba(255,214,0,0.18)"],
-    duo: ["rgba(255,214,0,0.46)", "rgba(255,255,255,0.3)", "rgba(120,120,120,0.3)"],
+    crimson: ["rgba(225,29,72,0.5)", "rgba(251,113,133,0.34)", "rgba(255,228,233,0.16)"],
+    mono: ["rgba(255,241,242,0.34)", "rgba(232,167,174,0.26)", "rgba(225,29,72,0.18)"],
+    duo: ["rgba(225,29,72,0.46)", "rgba(255,228,233,0.3)", "rgba(160,90,105,0.3)"],
   }[tone];
 
   return (
     <div>
-      <Stage label="Liquid gradient — soft golden forms drifting across a dark field">
+      <Stage label="Liquid gradient — soft crimson forms drifting across a dark field">
         {blobs.map((color, index) => (
           <div
             key={color}
@@ -154,7 +154,7 @@ export function LiquidGradient() {
           />
         ))}
         <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
-          <p className="font-display text-[clamp(2.4rem,7vw,5rem)] font-bold uppercase leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(245,245,245,0.65)]">
+          <p className="font-display text-[clamp(2.4rem,7vw,5rem)] font-bold uppercase leading-none tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(255,241,242,0.65)]">
             Liquid
           </p>
         </div>
@@ -166,7 +166,7 @@ export function LiquidGradient() {
           label="Tone"
           value={tone}
           options={[
-            { value: "gold", label: "Gold" },
+            { value: "crimson", label: "Crimson" },
             { value: "mono", label: "Mono" },
             { value: "duo", label: "Duo" },
           ]}
@@ -176,7 +176,7 @@ export function LiquidGradient() {
           onReset={() => {
             setIntensity(1);
             setSpeed(1);
-            setTone("gold");
+            setTone("crimson");
           }}
         />
       </LabControlGroup>
@@ -195,7 +195,7 @@ export function OrbitalRings() {
 
   return (
     <div>
-      <Stage label="Orbital rings — flat concentric rings carrying golden satellites">
+      <Stage label="Orbital rings — flat concentric rings carrying crimson satellites">
         <svg viewBox="0 0 800 540" className="absolute inset-0 h-full w-full" aria-hidden>
           {ringData.map((radius, ring) => (
             <g
@@ -208,7 +208,7 @@ export function OrbitalRings() {
                 cy="270"
                 r={radius}
                 fill="none"
-                stroke={ring % 2 === 0 ? "rgba(255,214,0,0.35)" : "rgba(255,255,255,0.18)"}
+                stroke={ring % 2 === 0 ? "rgba(225,29,72,0.35)" : "rgba(255,228,233,0.18)"}
                 strokeDasharray={ring === 1 ? "4 8" : undefined}
               />
               {Array.from({ length: 3 + ring }, (_, satellite) => {
@@ -219,14 +219,14 @@ export function OrbitalRings() {
                     cx={400 + Math.cos(angle) * radius}
                     cy={270 + Math.sin(angle) * radius}
                     r={satellite === 0 ? 6 : 3.5}
-                    fill={satellite === 0 ? "#ffd600" : "#d8d8d8"}
+                    fill={satellite === 0 ? "#e11d48" : "#fbe4e8"}
                   />
                 );
               })}
             </g>
           ))}
-          <circle cx="400" cy="270" r="30" fill="#0a0a0a" stroke="rgba(255,214,0,0.6)" />
-          <text x="400" y="275" textAnchor="middle" fill="#ffd600" fontSize="12" fontFamily="var(--font-mono)" letterSpacing="2">
+          <circle cx="400" cy="270" r="30" fill="#1e0a11" stroke="rgba(225,29,72,0.6)" />
+          <text x="400" y="275" textAnchor="middle" fill="#e11d48" fontSize="12" fontFamily="var(--font-mono)" letterSpacing="2">
             CORE
           </text>
         </svg>
@@ -257,7 +257,7 @@ export function GradientPlayground() {
 
   return (
     <div>
-      <Stage label="Gradient playground — animated golden gradient field that follows the pointer">
+      <Stage label="Gradient playground — animated crimson gradient field that follows the pointer">
         <div
           ref={stage}
           className="absolute inset-0"
@@ -275,7 +275,7 @@ export function GradientPlayground() {
             className={`absolute -inset-[20%] ${reduced ? "" : "anim-gradient-pan"}`}
             style={{
               background:
-                "linear-gradient(115deg, #050505 0%, rgba(255,214,0,0.34) 28%, #0b0b0b 52%, rgba(255,255,255,0.2) 74%, #050505 100%)",
+                "linear-gradient(115deg, #100405 0%, rgba(225,29,72,0.34) 28%, #210b13 52%, rgba(255,228,233,0.2) 74%, #100405 100%)",
               backgroundSize: "220% 220%",
               animationDuration: `${11 / speed}s`,
               transform: `skewX(${-distortion / 2}deg)`,
@@ -283,7 +283,7 @@ export function GradientPlayground() {
           />
           <div
             aria-hidden
-            className="absolute h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.4),transparent_65%)] blur-2xl transition-[left,top] duration-300 ease-out"
+            className="absolute h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.4),transparent_65%)] blur-2xl transition-[left,top] duration-300 ease-out"
             style={{ left: `${pointer.x}%`, top: `${pointer.y}%` }}
           />
           <div className="absolute inset-x-0 bottom-10 flex items-end justify-center gap-1.5" aria-hidden>
@@ -347,7 +347,7 @@ export function ShapeStudio() {
               cy="270"
               r={radius}
               fill="none"
-              stroke="rgba(255,255,255,0.1)"
+              stroke="rgba(255,228,233,0.1)"
               strokeDasharray="3 8"
             />
           ))}
@@ -360,14 +360,14 @@ export function ShapeStudio() {
                 transform: `translate(400px, 270px) scale(${size}) translate(-400px, -270px)`,
                 transition: "transform 500ms cubic-bezier(.16,1,.3,1)",
               }}
-              fill={filled ? "rgba(255,214,0,0.85)" : "rgba(255,214,0,0.06)"}
-              stroke="#ffd600"
+              fill={filled ? "rgba(225,29,72,0.85)" : "rgba(225,29,72,0.06)"}
+              stroke="#e11d48"
               strokeWidth="2"
             >
               {SHAPES[shape]}
             </g>
           </g>
-          <circle cx="400" cy="270" r="5" fill="#ffd600" />
+          <circle cx="400" cy="270" r="5" fill="#e11d48" />
         </svg>
       </Stage>
       <LabControlGroup>
@@ -419,7 +419,7 @@ export function WaveGrid() {
                   {
                     width: `${5 + Math.max(0, 5 - distance * 0.5)}px`,
                     height: `${5 + Math.max(0, 5 - distance * 0.5)}px`,
-                    background: distance < 3.4 ? "#ffd600" : "rgba(245,245,245,0.55)",
+                    background: distance < 3.4 ? "#e11d48" : "rgba(255,241,242,0.55)",
                     animationDelay: `${distance * 130}ms`,
                     animationDuration: `${2.4 / speed}s`,
                     "--wave-amp": `${amplitude}px`,
@@ -446,8 +446,8 @@ export function WaveGrid() {
   );
 }
 
-/* 07 — Golden drift (rising flat particles) */
-export function GoldenDrift() {
+/* 07 — Crimson drift (rising flat particles) */
+export function CrimsonDrift() {
   const reduced = useReducedMotion();
   const [count, setCount] = useState(70);
   const [speed, setSpeed] = useState(1);
@@ -468,7 +468,7 @@ export function GoldenDrift() {
 
   return (
     <div>
-      <Stage label="Golden drift — flat golden particles rising through the frame">
+      <Stage label="Crimson drift — flat crimson particles rising through the frame">
         {particles.slice(0, count).map((particle) => (
           <span
             key={particle.id}
@@ -488,7 +488,7 @@ export function GoldenDrift() {
           />
         ))}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(0deg,rgba(255,214,0,0.1),transparent)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(0deg,rgba(225,29,72,0.1),transparent)]"
           aria-hidden
         />
       </Stage>

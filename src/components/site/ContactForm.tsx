@@ -108,11 +108,11 @@ export default function ContactForm() {
       </div>
 
       {state === "failed" && errors.length > 0 ? (
-        <div role="alert" className="border border-[#5a3a00] bg-[#1a1305] p-4">
+        <div role="alert" className="border border-[#7f1d2e] bg-[#2c0a10] p-4">
           <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
             <AlertTriangle size={13} aria-hidden /> Check the form
           </p>
-          <ul className="mt-2 space-y-1 text-[13px] leading-relaxed text-[#d0b98a]">
+          <ul className="mt-2 space-y-1 text-[13px] leading-relaxed text-[#fda4af]">
             {errors.map((error) => (
               <li key={error}>{error}</li>
             ))}

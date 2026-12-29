@@ -49,12 +49,12 @@ export default async function AdminLabPage({
       </header>
 
       {params.error === "key" ? (
-        <p className="mt-4 border border-[#5a3a00] bg-[#1a1204] px-4 py-3 text-[12px] text-[#e5c98c]">
+        <p className="mt-4 border border-[#7f1d2e] bg-[#2c0a10] px-4 py-3 text-[12px] text-[#fda4af]">
           That experiment key has no reviewed implementation. Choose one of the implemented scenes.
         </p>
       ) : null}
       {params.error === "duplicate" ? (
-        <p className="mt-4 border border-[#5a3a00] bg-[#1a1204] px-4 py-3 text-[12px] text-[#e5c98c]">
+        <p className="mt-4 border border-[#7f1d2e] bg-[#2c0a10] px-4 py-3 text-[12px] text-[#fda4af]">
           Another experiment already uses that key. Each implementation can only be attached once.
         </p>
       ) : null}
@@ -64,7 +64,7 @@ export default async function AdminLabPage({
         </p>
       ) : null}
 
-      <section className="mt-6 border border-line bg-[#080808] p-5">
+      <section className="mt-6 border border-line bg-[#1a0810] p-5">
         <div className="flex items-center gap-2">
           <FlaskConical size={14} className="text-accent" aria-hidden />
           <p className="mono-label">Add an experiment</p>
@@ -82,7 +82,7 @@ export default async function AdminLabPage({
           </div>
           <div>
             <label htmlFor="title" className="mono-label mb-2 block">Title</label>
-            <input id="title" name="title" required className="field" placeholder="Golden Particle Constellation" />
+            <input id="title" name="title" required className="field" placeholder="Crimson Particle Constellation" />
           </div>
           <div>
             <label htmlFor="category" className="mono-label mb-2 block">Category</label>
@@ -103,17 +103,17 @@ export default async function AdminLabPage({
           <div>
             <label htmlFor="previewFile" className="mono-label mb-2 block">Preview image (optional)</label>
             <input id="previewFile" name="previewFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" className="field" />
-            <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#5f5f5f]">
+            <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#a85d6d]">
               Without an image, the public card renders a generated plate.
             </p>
           </div>
           <div className="flex flex-wrap items-end gap-3">
             <label className="flex h-[46px] items-center gap-2 text-[11px] text-muted">
-              <input type="checkbox" name="published" defaultChecked className="h-3.5 w-3.5 accent-[#ffd600]" />
+              <input type="checkbox" name="published" defaultChecked className="h-3.5 w-3.5 accent-[#e11d48]" />
               Published
             </label>
             <label className="flex h-[46px] items-center gap-2 text-[11px] text-muted">
-              <input type="checkbox" name="enabled" defaultChecked className="h-3.5 w-3.5 accent-[#ffd600]" />
+              <input type="checkbox" name="enabled" defaultChecked className="h-3.5 w-3.5 accent-[#e11d48]" />
               Enabled
             </label>
             <button type="submit" className="btn btn-accent h-[46px] px-4 text-[12px]">
@@ -124,7 +124,7 @@ export default async function AdminLabPage({
         </form>
       </section>
 
-      <ul className="mt-6 divide-y divide-line border border-line bg-[#080808]">
+      <ul className="mt-6 divide-y divide-line border border-line bg-[#1a0810]">
         {experiments.length === 0 ? (
           <li className="px-5 py-8 text-sm text-muted">
             No experiments in the database yet. Add one above, or run the upgrade script to load the
@@ -138,7 +138,7 @@ export default async function AdminLabPage({
                   <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-accent">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="relative hidden h-10 w-14 shrink-0 overflow-hidden border border-line bg-[#0d0d0d] sm:block">
+                  <span className="relative hidden h-10 w-14 shrink-0 overflow-hidden border border-line bg-[#260d16] sm:block">
                     {experiment.previewImage ? (
                       <SafeImage
                         src={experiment.previewImage}
@@ -149,7 +149,7 @@ export default async function AdminLabPage({
                         fallbackLabel={experiment.title}
                       />
                     ) : (
-                      <span className="flex h-full items-center justify-center font-mono text-[9px] text-[#4a4a4a]">
+                      <span className="flex h-full items-center justify-center font-mono text-[9px] text-[#8a4a5a]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     )}
@@ -164,7 +164,7 @@ export default async function AdminLabPage({
                   <StatusBadge on={experiment.enabled} label={experiment.enabled ? "Enabled" : "Disabled"} />
                 </summary>
 
-                <div className="border-t border-line bg-[#060606] px-5 py-4">
+                <div className="border-t border-line bg-[#14060a] px-5 py-4">
                   <div className="mb-3 flex flex-wrap items-center gap-2">
                     <form action={moveLabExperimentAction}>
                       <input type="hidden" name="id" value={experiment.id} />
@@ -279,7 +279,7 @@ export default async function AdminLabPage({
                         type="checkbox"
                         name="published"
                         defaultChecked={experiment.published}
-                        className="h-3.5 w-3.5 accent-[#ffd600]"
+                        className="h-3.5 w-3.5 accent-[#e11d48]"
                       />
                       Published
                     </label>
@@ -288,7 +288,7 @@ export default async function AdminLabPage({
                         type="checkbox"
                         name="enabled"
                         defaultChecked={experiment.enabled}
-                        className="h-3.5 w-3.5 accent-[#ffd600]"
+                        className="h-3.5 w-3.5 accent-[#e11d48]"
                       />
                       Enabled
                     </label>
@@ -304,7 +304,7 @@ export default async function AdminLabPage({
                     <input type="hidden" name="id" value={experiment.id} />
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#e08b8b]"
+                      className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#fda4af]"
                     >
                       <Trash2 size={12} aria-hidden />
                       Delete experiment

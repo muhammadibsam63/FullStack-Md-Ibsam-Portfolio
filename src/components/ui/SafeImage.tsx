@@ -50,11 +50,11 @@ export default function SafeImage({
     if (fill) {
       return (
         <span
-          className={`absolute inset-0 flex items-center justify-center bg-grid-fine bg-[#0b0b0b] ${className}`}
+          className={`absolute inset-0 flex items-center justify-center bg-grid-fine bg-[#210b13] ${className}`}
           aria-label={label}
           role="img"
         >
-          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#4a4a4a]">
+          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#8a4a5a]">
             {label.slice(0, 40)}
           </span>
         </span>
@@ -62,12 +62,12 @@ export default function SafeImage({
     }
     return (
       <span
-        className={`flex items-center justify-center bg-grid-fine bg-[#0b0b0b] ${className}`}
+        className={`flex items-center justify-center bg-grid-fine bg-[#210b13] ${className}`}
         style={{ width, height, ...style }}
         aria-label={label}
         role="img"
       >
-        <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#4a4a4a]">
+        <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#8a4a5a]">
           No image
         </span>
       </span>

@@ -42,10 +42,10 @@ export default function ProjectIndex2D({ projects }: { projects: Project[] }) {
       onPointerLeave={() => setPaused(false)}
     >
       {/* Preview panel */}
-      <div className="relative overflow-hidden border border-line bg-[#080808]">
+      <div className="relative overflow-hidden border border-line bg-[#1a0810]">
         <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-25" aria-hidden />
         <div
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.12),transparent_65%)]"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.12),transparent_65%)]"
           aria-hidden
         />
         <div key={active.slug} className="anim-panel relative">

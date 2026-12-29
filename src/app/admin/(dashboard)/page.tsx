@@ -127,11 +127,11 @@ export default async function AdminDashboard() {
           <Link
             key={label}
             href={href}
-            className="group border border-line bg-[#080808] p-5 transition-colors focus-visible:border-accent"
+            className="group border border-line bg-[#1a0810] p-5 transition-colors focus-visible:border-accent"
           >
             <div className="flex items-start justify-between">
               <Icon size={16} className="text-accent" aria-hidden />
-              <ArrowUpRight size={14} className="text-[#3d3d3d]" aria-hidden />
+              <ArrowUpRight size={14} className="text-[#6e3a47]" aria-hidden />
             </div>
             <p className="mt-6 font-display text-[2.4rem] leading-none text-ink">{value}</p>
             <p className="mt-3 text-[13px] text-ink">{label}</p>
@@ -145,11 +145,11 @@ export default async function AdminDashboard() {
           <Link
             key={item.label}
             href={item.href}
-            className="border border-line bg-[#0b0b0b] px-4 py-3.5"
+            className="border border-line bg-[#210b13] px-4 py-3.5"
           >
             <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">{item.label}</p>
             <p className="mt-2 text-[13px] text-ink">{item.value}</p>
-            <p className="mt-1 truncate font-mono text-[8px] uppercase tracking-[0.12em] text-[#5f5f5f]">
+            <p className="mt-1 truncate font-mono text-[8px] uppercase tracking-[0.12em] text-[#a85d6d]">
               {item.note}
             </p>
           </Link>
@@ -157,7 +157,7 @@ export default async function AdminDashboard() {
       </section>
 
       <div className="mt-8 grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-        <section className="border border-line bg-[#080808]">
+        <section className="border border-line bg-[#1a0810]">
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
             <div>
               <p className="font-display text-[15px] text-ink">Recent messages</p>
@@ -189,7 +189,7 @@ export default async function AdminDashboard() {
                       size={7}
                       aria-hidden
                       className={`mt-1.5 shrink-0 ${
-                        message.read ? "text-[#333]" : "fill-accent text-accent"
+                        message.read ? "text-[#5c2432]" : "fill-accent text-accent"
                       }`}
                     />
                     <span className="min-w-0 flex-1">
@@ -210,7 +210,7 @@ export default async function AdminDashboard() {
           )}
         </section>
 
-        <section className="border border-line bg-[#080808]">
+        <section className="border border-line bg-[#1a0810]">
           <div className="border-b border-line px-5 py-4">
             <p className="font-display text-[15px] text-ink">Activity</p>
             <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
@@ -227,7 +227,7 @@ export default async function AdminDashboard() {
                   <div>
                     <p className="text-[13px] text-ink">{item.title}</p>
                     <p className="mt-1 text-[12px] leading-relaxed text-muted">{item.body}</p>
-                    <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#5f5f5f]">
+                    <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#a85d6d]">
                       {item.createdAt.toISOString().slice(0, 16).replace("T", " ")}
                     </p>
                   </div>
@@ -238,7 +238,7 @@ export default async function AdminDashboard() {
         </section>
       </div>
 
-      <section className="mt-6 border border-line bg-[#080808]">
+      <section className="mt-6 border border-line bg-[#1a0810]">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <div>
             <p className="font-display text-[15px] text-ink">Recently updated projects</p>
@@ -278,7 +278,7 @@ export default async function AdminDashboard() {
                   </span>
                   <span className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
                     {project.published ? "Published" : "Draft"}
-                    <span className="text-[#3d3d3d]">/</span>
+                    <span className="text-[#6e3a47]">/</span>
                     {project.category}
                   </span>
                 </Link>

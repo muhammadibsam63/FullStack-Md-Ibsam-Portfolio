@@ -26,7 +26,7 @@ export default async function AdminExperiencePage() {
         </p>
       </header>
 
-      <section className="mt-6 border border-line bg-[#080808] p-5">
+      <section className="mt-6 border border-line bg-[#1a0810] p-5">
         <p className="mono-label">Add a milestone</p>
         <form action={saveExperienceAction} className="mt-4 grid gap-3 md:grid-cols-2">
           <div>
@@ -63,7 +63,7 @@ export default async function AdminExperiencePage() {
           </div>
           <div className="flex items-end gap-3">
             <label className="flex h-[46px] items-center gap-2 text-[11px] text-muted">
-              <input type="checkbox" name="published" defaultChecked className="h-3.5 w-3.5 accent-[#ffd600]" />
+              <input type="checkbox" name="published" defaultChecked className="h-3.5 w-3.5 accent-[#e11d48]" />
               Published
             </label>
             <button type="submit" className="btn btn-accent h-[46px] px-4 text-[12px]">
@@ -74,7 +74,7 @@ export default async function AdminExperiencePage() {
         </form>
       </section>
 
-      <ul className="mt-6 divide-y divide-line border border-line bg-[#080808]">
+      <ul className="mt-6 divide-y divide-line border border-line bg-[#1a0810]">
         {items.length === 0 ? (
           <li className="px-5 py-8 text-sm text-muted">
             No milestones yet. Run the seed script or add one above.
@@ -96,13 +96,13 @@ export default async function AdminExperiencePage() {
                     </span>
                   </span>
                   {!item.published ? (
-                    <span className="border border-[#5a3a00] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#d0b98a]">
+                    <span className="border border-[#7f1d2e] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#fda4af]">
                       Hidden
                     </span>
                   ) : null}
                 </summary>
 
-                <div className="border-t border-line bg-[#060606] px-5 py-4">
+                <div className="border-t border-line bg-[#14060a] px-5 py-4">
                   <div className="mb-3 flex items-center gap-2">
                     <form action={moveExperienceAction}>
                       <input type="hidden" name="id" value={item.id} />
@@ -128,7 +128,7 @@ export default async function AdminExperiencePage() {
                         <ArrowDown size={12} aria-hidden />
                       </button>
                     </form>
-                    <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#5f5f5f]">
+                    <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#a85d6d]">
                       Position {index + 1} of {items.length}
                     </span>
                   </div>
@@ -172,7 +172,7 @@ export default async function AdminExperiencePage() {
                         type="checkbox"
                         name="published"
                         defaultChecked={item.published}
-                        className="h-3.5 w-3.5 accent-[#ffd600]"
+                        className="h-3.5 w-3.5 accent-[#e11d48]"
                       />
                       Published on the site
                     </label>
@@ -188,7 +188,7 @@ export default async function AdminExperiencePage() {
                     <input type="hidden" name="id" value={item.id} />
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#e08b8b]"
+                      className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#fda4af]"
                     >
                       <Trash2 size={12} aria-hidden />
                       Delete entry

@@ -20,7 +20,7 @@ function SectionLabel({ index, children }: { index: string; children: React.Reac
   return (
     <div className="flex items-center gap-3">
       <span className="font-mono text-[9px] tracking-[0.2em] text-accent">{index}</span>
-      <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#b5b5b5]">
+      <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#e2a0ab]">
         {children}
       </h2>
       <span aria-hidden className="h-px flex-1 bg-line" />
@@ -66,7 +66,7 @@ export default async function CvPage() {
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-25" />
         <div
           aria-hidden
-          className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.10),transparent_65%)]"
+          className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.10),transparent_65%)]"
         />
         <div className="shell relative grid gap-10 py-12 md:py-16 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
           <div>
@@ -82,7 +82,7 @@ export default async function CvPage() {
               {profile.title}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#b8b8b8]">
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#e8a7ae]">
               <span className="inline-flex items-center gap-2">
                 <i className="fa-solid fa-location-dot text-[11px] text-muted" aria-hidden />
                 {profile.location}
@@ -130,10 +130,10 @@ export default async function CvPage() {
                       <i className={item.icon} aria-hidden />
                     </span>
                     <span className="min-w-0">
-                      <span className="block font-mono text-[8px] uppercase tracking-[0.18em] text-[#6f6f6f]">
+                      <span className="block font-mono text-[8px] uppercase tracking-[0.18em] text-[#b56374]">
                         {item.label}
                       </span>
-                      <span className="block break-all text-[13px] text-[#d8d8d8]">{item.value}</span>
+                      <span className="block break-all text-[13px] text-[#fbe4e8]">{item.value}</span>
                     </span>
                   </>
                 );
@@ -165,7 +165,7 @@ export default async function CvPage() {
                   <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-accent">
                     {group.label}
                   </p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-[#c2c2c2]">{group.items}</p>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-[#eabdc6]">{group.items}</p>
                 </div>
               ))}
             </div>
@@ -181,7 +181,7 @@ export default async function CvPage() {
                     <p className="mt-1 text-[12px] leading-relaxed text-muted">{entry.detail}</p>
                   ) : null}
                   {entry.period ? (
-                    <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-[#7f7f7f]">
+                    <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-[#c97a89]">
                       {entry.period}
                     </p>
                   ) : null}
@@ -195,7 +195,7 @@ export default async function CvPage() {
               <i className="fa-solid fa-briefcase text-[10px]" aria-hidden />
               Internship availability
             </p>
-            <p className="mt-3 text-[13px] leading-relaxed text-[#d0d0d0]">{cv.internship}</p>
+            <p className="mt-3 text-[13px] leading-relaxed text-[#f3ccd4]">{cv.internship}</p>
             <Link
               href="/contact"
               className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink hover:text-accent"
@@ -210,17 +210,17 @@ export default async function CvPage() {
         <div className="flex flex-col gap-12">
           <section>
             <SectionLabel index="04">Professional Summary</SectionLabel>
-            <p className="mt-5 text-[15px] leading-relaxed text-[#d0d0d0]">{cv.summary}</p>
+            <p className="mt-5 text-[15px] leading-relaxed text-[#f3ccd4]">{cv.summary}</p>
           </section>
 
           <section>
             <SectionLabel index="05">Career Objective</SectionLabel>
-            <p className="mt-5 text-[15px] leading-relaxed text-[#d0d0d0]">{cv.objective}</p>
+            <p className="mt-5 text-[15px] leading-relaxed text-[#f3ccd4]">{cv.objective}</p>
           </section>
 
           <section>
             <SectionLabel index="06">Selected Projects</SectionLabel>
-            <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.16em] text-[#6f6f6f]">
+            <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.16em] text-[#b56374]">
               {selectedProjects.length} live builds — every link verified
             </p>
             <ul className="mt-5 divide-y divide-line border-y border-line">
@@ -242,7 +242,7 @@ export default async function CvPage() {
                       <p className="mt-1 pl-[26px] text-[12.5px] leading-relaxed text-muted">
                         {project.subtitle || project.description}
                       </p>
-                      <p className="mt-1.5 pl-[26px] font-mono text-[8.5px] uppercase tracking-[0.14em] text-[#7f7f7f]">
+                      <p className="mt-1.5 pl-[26px] font-mono text-[8.5px] uppercase tracking-[0.14em] text-[#c97a89]">
                         {project.technologies.join(" · ")}
                       </p>
                     </div>
@@ -272,14 +272,14 @@ export default async function CvPage() {
             ) : (
               <ul className="mt-5 flex flex-col gap-4">
                 {selectedCerts.map((cert) => (
-                  <li key={cert.id} className="border border-line bg-[#080808] p-4">
+                  <li key={cert.id} className="border border-line bg-[#1a0810] p-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
                         <p className="text-[14px] text-ink">{cert.title}</p>
                         <p className="mt-0.5 text-[12.5px] text-muted">{cert.issuer}</p>
                       </div>
                       {cert.issueDate ? (
-                        <p className="shrink-0 font-mono text-[8px] uppercase tracking-[0.14em] text-[#7f7f7f]">
+                        <p className="shrink-0 font-mono text-[8px] uppercase tracking-[0.14em] text-[#c97a89]">
                           {cert.issueDate.toLocaleDateString("en-US", {
                             year: "numeric",
                             month: "short",
@@ -318,7 +318,7 @@ export default async function CvPage() {
                 ))}
               </ul>
             ) : (
-              <p className="mt-5 text-[15px] leading-relaxed text-[#d0d0d0]">
+              <p className="mt-5 text-[15px] leading-relaxed text-[#f3ccd4]">
                 Took part in two hackathons, including the MaintainIQ build at SMIT. No awards or
                 placements are claimed.
               </p>

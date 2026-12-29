@@ -21,9 +21,9 @@ export default function Statement({ text }: { text: string }) {
       const ctx = gsap.context(() => {
         gsap.fromTo(
           "[data-word]",
-          { color: "rgba(245,245,245,0.16)" },
+          { color: "rgba(255,241,242,0.16)" },
           {
-            color: "rgba(245,245,245,1)",
+            color: "rgba(255,241,242,1)",
             stagger: 0.06,
             ease: "none",
             scrollTrigger: {
@@ -43,7 +43,7 @@ export default function Statement({ text }: { text: string }) {
   }, []);
 
   return (
-    <section ref={root} className="relative border-y border-line bg-[#070707] py-16 md:py-20">
+    <section ref={root} className="relative border-y border-line bg-[#17070c] py-16 md:py-20">
       <div className="pointer-events-none absolute inset-0 bg-grid-fine opacity-30" />
       <div className="shell relative">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">

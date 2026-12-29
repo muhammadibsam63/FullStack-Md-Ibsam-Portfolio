@@ -40,7 +40,7 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
                 aria-pressed={active}
                 className={`shrink-0 border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors ${
                   active
-                    ? "border-accent bg-accent text-black"
+                    ? "border-accent bg-accent text-white"
                     : "border-line text-muted hover:border-line-strong hover:text-ink"
                 }`}
               >

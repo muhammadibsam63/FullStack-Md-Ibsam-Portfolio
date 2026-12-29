@@ -52,7 +52,7 @@ export default async function AdminActivityPage({
         })}
       </div>
 
-      <section className="mt-6 border border-line bg-[#080808]">
+      <section className="mt-6 border border-line bg-[#1a0810]">
         <div className="flex items-center gap-2 border-b border-line px-5 py-4">
           <Activity size={14} className="text-accent" aria-hidden />
           <p className="font-display text-[15px] text-ink">Administrative log</p>
@@ -81,7 +81,7 @@ export default async function AdminActivityPage({
                   <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
                     {log.createdAt.toISOString().slice(0, 16).replace("T", " ")}
                   </p>
-                  <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#5f5f5f]">
+                  <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#a85d6d]">
                     {log.adminEmail}
                   </p>
                 </div>
@@ -91,7 +91,7 @@ export default async function AdminActivityPage({
         )}
       </section>
 
-      <section className="mt-6 border border-line bg-[#080808]">
+      <section className="mt-6 border border-line bg-[#1a0810]">
         <div className="flex items-center gap-2 border-b border-line px-5 py-4">
           <History size={14} className="text-accent" aria-hidden />
           <p className="font-display text-[15px] text-ink">Content versions</p>

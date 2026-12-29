@@ -40,7 +40,7 @@ export default function TechGrid2D() {
   return (
     <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
       <div
-        className="relative h-[320px] w-full overflow-hidden border border-line bg-[radial-gradient(circle_at_50%_50%,rgba(255,214,0,0.08),transparent_65%)] sm:h-[380px]"
+        className="relative h-[320px] w-full overflow-hidden border border-line bg-[radial-gradient(circle_at_50%_50%,rgba(225,29,72,0.08),transparent_65%)] sm:h-[380px]"
         onPointerEnter={() => setPaused(true)}
         onPointerLeave={() => setPaused(false)}
       >
@@ -58,7 +58,7 @@ export default function TechGrid2D() {
                 cy="160"
                 r={radius}
                 fill="none"
-                stroke="rgba(255,214,0,0.22)"
+                stroke="rgba(225,29,72,0.22)"
                 strokeWidth="1"
                 strokeDasharray={ring === 1 ? "3 7" : undefined}
               />
@@ -74,21 +74,21 @@ export default function TechGrid2D() {
                         y1="160"
                         x2={node.x}
                         y2={node.y}
-                        stroke="rgba(255,214,0,0.14)"
+                        stroke="rgba(225,29,72,0.14)"
                         strokeWidth="1"
                       />
                       <circle
                         cx={node.x}
                         cy={node.y}
                         r={isActive ? 17 : 10}
-                        fill={isActive ? "rgba(255,214,0,0.18)" : "rgba(255,255,255,0.04)"}
+                        fill={isActive ? "rgba(225,29,72,0.18)" : "rgba(255,228,233,0.04)"}
                         className="transition-all duration-500"
                       />
                       <circle
                         cx={node.x}
                         cy={node.y}
                         r={isActive ? 6 : 3.5}
-                        fill={isActive ? "#ffd600" : "#bdbdbd"}
+                        fill={isActive ? "#e11d48" : "#e8b3bd"}
                         className="transition-all duration-500"
                       />
                     </g>
@@ -96,12 +96,12 @@ export default function TechGrid2D() {
                 })}
             </g>
           ))}
-          <circle cx="160" cy="160" r="26" fill="#0a0a0a" stroke="rgba(255,214,0,0.55)" />
+          <circle cx="160" cy="160" r="26" fill="#1e0a11" stroke="rgba(225,29,72,0.55)" />
           <text
             x="160"
             y="157"
             textAnchor="middle"
-            fill="#ffd600"
+            fill="#e11d48"
             fontSize="10"
             fontFamily="var(--font-mono)"
             letterSpacing="1.5"
@@ -112,7 +112,7 @@ export default function TechGrid2D() {
             x="160"
             y="171"
             textAnchor="middle"
-            fill="#a8a8a8"
+            fill="#e8a7ae"
             fontSize="7.5"
             fontFamily="var(--font-mono)"
             letterSpacing="2"

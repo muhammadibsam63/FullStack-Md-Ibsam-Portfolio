@@ -56,7 +56,7 @@ export default async function EditProjectPage({
             <input type="hidden" name="id" value={project.id} />
             <button
               type="submit"
-              className="btn h-[42px] border border-[#5a2222] px-4 text-[12px] text-[#e08b8b]"
+              className="btn h-[42px] border border-[#7f1d2e] px-4 text-[12px] text-[#fda4af]"
             >
               <Trash2 size={13} aria-hidden />
               Delete
@@ -66,14 +66,14 @@ export default async function EditProjectPage({
       </header>
 
       {gallery.length > 0 ? (
-        <section className="mt-7 border border-line bg-[#080808] p-5">
+        <section className="mt-7 border border-line bg-[#1a0810] p-5">
           <p className="mono-label">Gallery order</p>
-          <p className="mt-2 text-[11px] leading-relaxed text-[#5f5f5f]">
+          <p className="mt-2 text-[11px] leading-relaxed text-[#a85d6d]">
             The first image leads the case study. Reorder with the arrows.
           </p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {gallery.map((src, index) => (
-              <li key={`${src}-${index}`} className="border border-line bg-[#0b0b0b]">
+              <li key={`${src}-${index}`} className="border border-line bg-[#210b13]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <SafeImage
                     src={src}

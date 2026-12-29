@@ -35,7 +35,7 @@ export default function AdminSidebar({
   const pathname = usePathname();
 
   return (
-    <aside className="flex w-full shrink-0 flex-col justify-between border-b border-line bg-[#070707] lg:h-screen lg:w-[248px] lg:border-b-0 lg:border-r lg:sticky lg:top-0">
+    <aside className="flex w-full shrink-0 flex-col justify-between border-b border-line bg-[#17070c] lg:h-screen lg:w-[248px] lg:border-b-0 lg:border-r lg:sticky lg:top-0">
       <div>
         <div className="flex items-center gap-2 border-b border-line px-5 py-5">
           <Command size={15} className="text-accent" aria-hidden />
@@ -63,7 +63,7 @@ export default function AdminSidebar({
                 <Icon size={14} aria-hidden className={active ? "text-accent" : ""} />
                 {label}
                 {href === "/admin/messages" && unread > 0 ? (
-                  <span className="ml-auto bg-accent px-1.5 py-0.5 font-mono text-[9px] text-black">
+                  <span className="ml-auto bg-accent px-1.5 py-0.5 font-mono text-[9px] text-white">
                     {unread}
                   </span>
                 ) : null}
@@ -82,7 +82,7 @@ export default function AdminSidebar({
           <ExternalLink size={14} aria-hidden />
           View site
         </Link>
-        <p className="mt-2 truncate px-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[#5f5f5f]">
+        <p className="mt-2 truncate px-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[#a85d6d]">
           {email}
         </p>
         <form action={logoutAction}>

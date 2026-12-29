@@ -22,15 +22,15 @@ export function ProjectPreview({
 }) {
   return (
     <div className={`relative overflow-hidden border border-line bg-surface ${className}`}>
-      <div className="flex items-center gap-2 border-b border-line bg-[#0a0a0a] px-3.5 py-2">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#333]" />
-        <span className="h-1.5 w-1.5 rounded-full bg-[#333]" />
-        <span className="h-1.5 w-1.5 rounded-full bg-[#333]" />
+      <div className="flex items-center gap-2 border-b border-line bg-[#1e0a11] px-3.5 py-2">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#5c2432]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#5c2432]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#5c2432]" />
         <span className="ml-2 min-w-0 flex-1 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
           {project.liveUrl.replace(/^https?:\/\//, "")}
         </span>
       </div>
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0b0b0b]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#210b13]">
         <SafeImage
           src={firstImage(project.thumbnail)}
           alt={`${project.title} — project preview`}
@@ -77,7 +77,7 @@ export default function ProjectCard({
         <div className="flex items-start justify-between gap-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
             {number}
-            <span className="mx-2 text-[#4a4a4a]">/</span>
+            <span className="mx-2 text-[#8a4a5a]">/</span>
             <span className="text-muted">{project.category}</span>
           </p>
           <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
@@ -89,7 +89,7 @@ export default function ProjectCard({
           <Link href={`/projects/${project.slug}`}>{project.title}</Link>
         </h3>
 
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-[#a8a8a8]">
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-[#e8a7ae]">
           {project.description}
         </p>
 
@@ -97,7 +97,7 @@ export default function ProjectCard({
           {project.technologies.slice(0, 4).map((tech) => (
             <li
               key={tech}
-              className="border border-line px-2 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-[#b0b0b0] transition-colors group-hover:border-line-strong"
+              className="border border-line px-2 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-[#dd97a4] transition-colors group-hover:border-line-strong"
             >
               {tech}
             </li>

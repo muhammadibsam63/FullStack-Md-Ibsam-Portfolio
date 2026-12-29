@@ -14,9 +14,9 @@ export default async function Footer() {
   ].filter((item) => item.href);
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-[#050505]">
+    <footer className="relative overflow-hidden border-t border-line bg-[#100405]">
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.35]" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,0,0.10),transparent_65%)] blur-2xl" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(225,29,72,0.10),transparent_65%)] blur-2xl" />
 
       <div className="shell relative">
         <div className="border-b border-line py-10 md:py-14">
@@ -38,7 +38,7 @@ export default async function Footer() {
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted">About</p>
             <p className="mt-5 font-display text-lg text-ink">{profile.brand}</p>
-            <p className="mt-1 text-sm text-[#b8b8b8]">{profile.title}</p>
+            <p className="mt-1 text-sm text-[#e8a7ae]">{profile.title}</p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
               Building considered interfaces and reliable application logic from {profile.location}.
             </p>
@@ -57,11 +57,11 @@ export default async function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-1.5 text-sm text-[#b8b8b8] transition-colors hover:text-accent"
+                    className="group inline-flex items-center gap-1.5 text-sm text-[#e8a7ae] transition-colors hover:text-accent"
                   >
                     {link.label}
                     <i
-                      className="fa-solid fa-arrow-up-right text-[7px] text-[#666] transition-colors group-hover:text-accent"
+                      className="fa-solid fa-arrow-up-right text-[7px] text-[#b56374] transition-colors group-hover:text-accent"
                       aria-hidden
                     />
                   </Link>
@@ -79,7 +79,7 @@ export default async function Footer() {
                     href={href}
                     target={href.startsWith("http") ? "_blank" : undefined}
                     rel={href.startsWith("http") ? "noreferrer noopener" : undefined}
-                    className="group inline-flex items-center gap-2.5 text-sm text-[#b8b8b8] transition-colors hover:text-accent"
+                    className="group inline-flex items-center gap-2.5 text-sm text-[#e8a7ae] transition-colors hover:text-accent"
                   >
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-line text-[11px] text-muted transition-colors group-hover:border-accent/50 group-hover:text-accent">
                       <i className={icon} aria-hidden />
@@ -93,7 +93,7 @@ export default async function Footer() {
 
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted">Contact</p>
-            <ul className="mt-5 flex flex-col gap-3 text-sm text-[#d5d5d5]">
+            <ul className="mt-5 flex flex-col gap-3 text-sm text-[#f6d7dd]">
               <li>
                 <a href={`mailto:${profile.email}`} className="inline-flex items-start gap-2.5 break-all hover:text-accent">
                   <i className="fa-solid fa-envelope mt-1 w-3.5 shrink-0 text-muted" aria-hidden />

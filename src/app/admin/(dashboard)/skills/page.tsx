@@ -40,7 +40,7 @@ export default async function AdminSkillsPage() {
         </p>
       </header>
 
-      <section className="mt-6 border border-line bg-[#080808] p-5">
+      <section className="mt-6 border border-line bg-[#1a0810] p-5">
         <p className="mono-label">Add a technology</p>
         <form action={saveSkillAction} className="mt-4 grid gap-3 md:grid-cols-[1.4fr_1.2fr_1fr_90px_auto] md:items-end">
           <div>
@@ -79,7 +79,7 @@ export default async function AdminSkillsPage() {
         {skillSections.map((section) => {
           const items = skills.filter((skill) => skill.group === section.group);
           return (
-            <section key={section.group} className="border border-line bg-[#080808]">
+            <section key={section.group} className="border border-line bg-[#1a0810]">
               <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5">
                 <div className="flex items-baseline gap-3">
                   <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-accent">
@@ -107,8 +107,8 @@ export default async function AdminSkillsPage() {
                               skill.tier === "core"
                                 ? "bg-accent"
                                 : skill.tier === "familiar"
-                                  ? "bg-[#d5d5d5]"
-                                  : "bg-[#4a4a4a]"
+                                  ? "bg-[#f6d7dd]"
+                                  : "bg-[#8a4a5a]"
                             }`}
                           />
                           <span className="flex-1 truncate text-[13px] text-ink">{skill.name}</span>
@@ -116,18 +116,18 @@ export default async function AdminSkillsPage() {
                             {skill.tier} · #{skill.order}
                           </span>
                           {skill.summary ? (
-                            <span className="hidden font-mono text-[8px] uppercase tracking-[0.12em] text-[#5f5f5f] sm:inline">
+                            <span className="hidden font-mono text-[8px] uppercase tracking-[0.12em] text-[#a85d6d] sm:inline">
                               Documented
                             </span>
                           ) : null}
                           {!skill.published ? (
-                            <span className="border border-[#5a3a00] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#d0b98a]">
+                            <span className="border border-[#7f1d2e] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#fda4af]">
                               Hidden
                             </span>
                           ) : null}
                         </summary>
 
-                        <div className="border-t border-line bg-[#060606] px-5 py-4">
+                        <div className="border-t border-line bg-[#14060a] px-5 py-4">
                           <div className="mb-3 flex items-center gap-2">
                             <form action={moveSkillAction}>
                               <input type="hidden" name="id" value={skill.id} />
@@ -153,7 +153,7 @@ export default async function AdminSkillsPage() {
                                 <ArrowDown size={12} aria-hidden />
                               </button>
                             </form>
-                            <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#5f5f5f]">
+                            <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#a85d6d]">
                               Position {index + 1} of {items.length}
                             </span>
                           </div>
@@ -253,7 +253,7 @@ export default async function AdminSkillsPage() {
                                 type="checkbox"
                                 name="published"
                                 defaultChecked={skill.published}
-                                className="h-3.5 w-3.5 accent-[#ffd600]"
+                                className="h-3.5 w-3.5 accent-[#e11d48]"
                               />
                               Published on the site
                             </label>
@@ -269,7 +269,7 @@ export default async function AdminSkillsPage() {
                             <input type="hidden" name="id" value={skill.id} />
                             <button
                               type="submit"
-                              className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#e08b8b]"
+                              className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#fda4af]"
                             >
                               <Trash2 size={12} aria-hidden />
                               Delete skill

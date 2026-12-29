@@ -1,5 +1,5 @@
 type SignatureProps = {
-  /** One entry per line. The final line receives the gold full stop. */
+  /** One entry per line. The final line receives the crimson full stop. */
   lines: string[];
   size?: "xl" | "lg" | "md";
   classNames?: string;
@@ -15,7 +15,7 @@ const sizeClass = {
 
 /**
  * The MUHAMMAD IBSAM signature treatment: tight uppercase display type, an
- * outlined first line, a solid second line and a gold full stop. Characters are
+ * outlined first line, a solid second line and a crimson full stop. Characters are
  * individually addressable so the hero can stagger them without layout shift.
  */
 export default function Signature({

@@ -6,7 +6,7 @@ import type { ComponentType } from "react";
 /** Placeholder while an experiment's chunk downloads. */
 function SceneLoading() {
   return (
-    <div className="flex h-[420px] items-center justify-center border border-line bg-[#070707] sm:h-[540px]">
+    <div className="flex h-[420px] items-center justify-center border border-line bg-[#17070c] sm:h-[540px]">
       <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted">
         Loading experiment
       </p>
@@ -42,8 +42,8 @@ const WaveGrid = dynamic(
   () => import("./experiments2d").then((mod) => mod.WaveGrid),
   { ssr: false, loading: SceneLoading },
 );
-const GoldenDrift = dynamic(
-  () => import("./experiments2d").then((mod) => mod.GoldenDrift),
+const CrimsonDrift = dynamic(
+  () => import("./experiments2d").then((mod) => mod.CrimsonDrift),
   { ssr: false, loading: SceneLoading },
 );
 
@@ -59,5 +59,5 @@ export const labRegistry: Record<string, ComponentType> = {
   "object-studio": ShapeStudio,
   "magnetic-type": MagneticType,
   "spatial-grid": WaveGrid,
-  "golden-field": GoldenDrift,
+  "golden-field": CrimsonDrift,
 };
